@@ -1,5 +1,7 @@
 # 17 · Sécurité
 
+[English](../17-security.md) · **Français**
+
 ## Ce qui doit rester secret
 
 | Élément | Si quelqu'un l'obtient |
@@ -64,4 +66,4 @@ Une sauvegarde par jour au minimum, dont une copie sur **une autre machine**. Re
 ---
 
 <!-- nav -->
-[← 16 · Entrer dans l'annuaire](16-publier.md) · [Sommaire](../README.md#sommaire) · [18 · Dépannage et questions →](18-depannage.md)
+[← 16 · Entrer dans l'annuaire](16-publier.md) · [Sommaire](../../README.fr.md#sommaire) · [18 · Dépannage et questions →](18-depannage.md)

@@ -1,35 +1,37 @@
-# 10 · Publier une version
+# 10 · Publishing a version
 
-Une release est une version de ton jeu. Le launcher compare la liste des fichiers avec ce que le joueur a déjà, puis télécharge seulement ce qui manque.
+**English** · [Français](fr/10-releases.md)
 
-## 1. Préparer le dossier
+A release is a version of your game. The launcher compares the list of files with what the player already has, then downloads only what is missing.
 
-À la racine du dossier du jeu, crée `pedbeq-launch.json`. Il dit quoi démarrer sur chaque système :
+## 1. Prepare the folder
+
+At the root of the game folder, create `pedbeq-launch.json`. It says what to start on each system:
 
 ```json
 {
   "version": 1,
   "platforms": {
-    "windows": { "kind": "native", "program": "MonJeu.exe" },
+    "windows": { "kind": "native", "program": "MyGame.exe" },
     "linux": { "kind": "web", "entry": "dist/index.html", "content": "content" }
   }
 }
 ```
 
-| Champ | Sens |
+| Field | Meaning |
 |---|---|
-| `kind: "native"` | Un programme : `program` est son chemin |
-| `kind: "web"` | Une page ouverte par le launcher : `entry` est la page, `content` le dossier qu'elle peut lire |
-| `files` | Facultatif, à côté de `version` : `["dist", "content"]` publie seulement ces dossiers, et cette fiche |
+| `kind: "native"` | A program: `program` is its path |
+| `kind: "web"` | A page opened by the launcher: `entry` is the page, `content` the folder it may read |
+| `files` | Optional, next to `version`: `["dist", "content"]` publishes only these folders, plus this sheet |
 
-Un système absent ne peut pas lancer le jeu. Tous les chemins sont relatifs et restent dans le dossier.
+A system that is not listed cannot launch the game. All paths are relative and stay inside the folder.
 
-### Laisser des fichiers de côté
+### Leaving files out
 
-Un fichier `.beq-ignore` à la racine fonctionne comme un `.gitignore` :
+A `.beq-ignore` file at the root works like a `.gitignore`:
 
 ```gitignore
-# Rien de tout ça ne part chez les joueurs
+# None of this reaches the players
 *.log
 *.pdb
 .git/
@@ -38,60 +40,60 @@ sources/
 !important.log
 ```
 
-- La dernière ligne qui correspond décide.
-- `!` reprend un fichier, sauf si son dossier entier est exclu.
-- Rien n'est exclu tout seul : vérifie la liste avant d'envoyer. Un mot de passe ou une clé dans le dossier serait publié.
+- The last matching line decides.
+- `!` takes a file back, unless its whole folder is excluded.
+- Nothing is excluded automatically: check the list before sending. A password or a key in the folder would be published.
 
-## 2. Envoyer depuis le launcher
+## 2. Send it from the launcher
 
-Avec un Gateway qui propose les routes `devices/`, tout se fait dans **Mes serveurs → Releases**.
+With a Gateway that offers the `devices/` routes, everything happens in **My servers → Releases**.
 
-1. **Lie ce PC**, une seule fois, avec un compte de jeu Administrator.
+1. **Link this PC**, once, with an Administrator game account.
 
-<img src="../images/creator-link-pc.webp" alt="La liaison d'un PC dans Mes serveurs" width="900">
+<img src="../images/creator-link-pc.webp" alt="Linking a PC in My servers" width="900">
 
-2. Choisis le dossier du jeu, puis clique sur **Chercher les changements**.
-3. Lis la liste : ajoutés, modifiés, supprimés.
-4. Écris ce qui change, puis **Envoyer**. La version arrive en **brouillon**.
-5. **Publie** quand tu es prêt. **Retirer** remet la version précédente.
+2. Choose the game folder, then click **Look for changes**.
+3. Read the list: added, modified, deleted.
+4. Write what changes, then **Send**. The version arrives as a **draft**.
+5. **Publish** when you are ready. **Withdraw** brings the previous version back.
 
-<img src="../images/creator-releases.webp" alt="Les changements trouvés avant l'envoi d'une version" width="900">
+<img src="../images/creator-releases.webp" alt="The changes found before sending a version" width="900">
 
-Le manager du Gateway montre les mêmes versions et permet aussi de les publier.
+The Gateway manager shows the same versions and can publish them too.
 
-<img src="../images/gateway-releases.webp" alt="Les versions du client dans le manager" width="900">
+<img src="../images/gateway-releases.webp" alt="The client versions in the manager" width="900">
 
-Ces routes sont décrites dans la [référence](19-reference-api.md#pc-du-créateur). Si tu ne les écris pas, fabrique la version directement sur le serveur, comme ci-dessous.
+These routes are described in the [reference](19-api-reference.md#the-creators-pc). If you do not write them, build the version directly on the server, as below.
 
-## 3. Ce que le launcher télécharge
+## 3. What the launcher downloads
 
-| Route | Contenu |
+| Route | Content |
 |---|---|
-| `GET releases/latest` | Un résumé : `{ releaseId, version, size }` |
-| `GET releases/current` | La liste signée, compressée en gzip |
-| `GET bundles/{sha256}` | Un paquet d'octets, avec les demandes partielles (`Range`) |
+| `GET releases/latest` | A summary: `{ releaseId, version, size }` |
+| `GET releases/current` | The signed list, compressed with gzip |
+| `GET bundles/{sha256}` | A bundle of bytes, with partial requests (`Range`) |
 
-Trois idées à comprendre :
+Three ideas to understand:
 
-- **Les paquets.** Un jeu a parfois plus de 100 000 petits fichiers. Les mettre bout à bout dans des paquets d'environ 8 Mo évite autant de téléchargements.
-- **Les morceaux.** Un gros fichier est coupé en morceaux. Si 1 Mo change dans un fichier de 500 Mo, le joueur télécharge à peu près 1 Mo.
-- **La signature.** La liste est signée avec la clé du Gateway. Le launcher prend la clé publique auprès du **Hub**, pas chez toi : même un serveur piraté sans la clé ne peut pas distribuer d'autres fichiers.
+- **Bundles.** A game sometimes has more than 100,000 small files. Putting them end to end in bundles of about 8 MB avoids as many downloads.
+- **Pieces.** A large file is cut into pieces. If 1 MB changes in a 500 MB file, the player downloads about 1 MB.
+- **The signature.** The list is signed with the Gateway's key. The launcher gets the public key from the **Hub**, not from you: even a hacked server without the key cannot distribute other files.
 
-### Pourquoi couper selon le contenu
+### Why cut according to the content
 
-Couper tous les 64 Ko serait simple, mais un seul octet ajouté au début décalerait tous les morceaux. Ici, un petit calcul sur les octets choisit où couper : après un ajout, les coupures suivantes retombent aux mêmes endroits.
+Cutting every 64 KB would be simple, but a single byte added at the start would shift every piece. Here, a small calculation on the bytes chooses where to cut: after an addition, the following cuts fall back in the same places.
 
-Le launcher découpe l'ancien fichier du joueur de la même façon pour retrouver les morceaux qu'il a déjà. Il faut donc **exactement** ces valeurs :
+The launcher splits the player's old file the same way to find the pieces they already have. So you need **exactly** these values:
 
-| Réglage | Valeur |
+| Setting | Value |
 |---|---|
-| Taille minimale, maximale | 16 Ko, 256 Ko |
-| Masque | `0xffff` |
-| Table | 256 nombres de xorshift32, départ `0x9e3779b9` |
+| Minimum, maximum size | 16 KB, 256 KB |
+| Mask | `0xffff` |
+| Table | 256 xorshift32 numbers, starting from `0x9e3779b9` |
 
-### Le texte signé
+### The signed text
 
-Des lignes séparées par `\n`, sans retour à la ligne à la fin. `⇥` est une tabulation :
+Lines separated by `\n`, with no line break at the end. `⇥` is a tab:
 
 ```text
 pedbeq-release-v1
@@ -100,110 +102,110 @@ release=<releaseId>
 channel=main
 version=1.0.0
 published=2026-12-28T10:00:00.000Z
-notes=<sha256 des notes, en hexadécimal>
-file⇥<chemin>⇥<taille>⇥<sha256>⇥<sha:taille,sha:taille… ou ->
-deleted⇥<chemin>
+notes=<sha256 of the notes, in hexadecimal>
+file⇥<path>⇥<size>⇥<sha256>⇥<sha:size,sha:size… or ->
+deleted⇥<path>
 ```
 
-L'emplacement dans les paquets n'est pas signé. Ce n'est pas un oubli : les empreintes le sont, et elles vérifient les octets d'où qu'ils viennent.
+The position inside the bundles is not signed. This is not an oversight: the hashes are, and they verify the bytes wherever they come from.
 
-## 4. Fabriquer une version
+## 4. Build a version
 
 ```js
-// fichier : release.mjs — node release.mjs <dossier du jeu> <version> [notes]
+// file: release.mjs — node release.mjs <game folder> <version> [notes]
 import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import zlib from "node:zlib"
-import { ecrire, liaison } from "./reglages.mjs"
-import { signer } from "./cles.mjs"
+import { writeJson, pairing } from "./settings.mjs"
+import { signText } from "./keys.mjs"
 
-const sha256 = (octets) => crypto.createHash("sha256").update(octets).digest("hex")
-const MIN = 16 * 1024, MAX = 256 * 1024, GROS = 1024 * 1024, PAQUET = 8 * 1024 * 1024
+const sha256 = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex")
+const MIN = 16 * 1024, MAX = 256 * 1024, LARGE = 1024 * 1024, BUNDLE_SIZE = 8 * 1024 * 1024
 
 const TABLE = (() => {
   let x = 0x9e3779b9
   return Uint32Array.from({ length: 256 }, () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x >>> 0 })
 })()
 
-export function couper(octets) {
-  const morceaux = []
-  let debut = 0, h = 0
-  for (let i = 0; i < octets.length; i++) {
-    h = ((h << 1) + TABLE[octets[i]]) >>> 0
-    const taille = i + 1 - debut
-    if ((taille >= MIN && (h & 0xffff) === 0) || taille >= MAX) {
-      morceaux.push(octets.subarray(debut, i + 1))
-      debut = i + 1
+export function splitBytes(bytes) {
+  const pieces = []
+  let start = 0, h = 0
+  for (let i = 0; i < bytes.length; i++) {
+    h = ((h << 1) + TABLE[bytes[i]]) >>> 0
+    const size = i + 1 - start
+    if ((size >= MIN && (h & 0xffff) === 0) || size >= MAX) {
+      pieces.push(bytes.subarray(start, i + 1))
+      start = i + 1
       h = 0
     }
   }
-  if (debut < octets.length) morceaux.push(octets.subarray(debut))
-  return morceaux
+  if (start < bytes.length) pieces.push(bytes.subarray(start))
+  return pieces
 }
 
-export function texteSigne(r) {
-  const lignes = [
+export function signedText(r) {
+  const lines = [
     "pedbeq-release-v1", "game=" + r.game, "release=" + r.releaseId, "channel=" + r.channel,
     "version=" + r.version, "published=" + r.publishedAt, "notes=" + sha256(Buffer.from(r.notes, "utf8")),
   ]
   for (const f of r.files) {
-    const morceaux = f.pieces ? f.pieces.map((p) => `${p.sha256}:${p.size}`).join(",") : "-"
-    lignes.push(["file", f.path, f.size, f.sha256, morceaux].join("\t"))
+    const pieces = f.pieces ? f.pieces.map((p) => `${p.sha256}:${p.size}`).join(",") : "-"
+    lines.push(["file", f.path, f.size, f.sha256, pieces].join("\t"))
   }
-  for (const chemin of r.deleted) lignes.push("deleted\t" + chemin)
-  return lignes.join("\n")
+  for (const filePath of r.deleted) lines.push("deleted\t" + filePath)
+  return lines.join("\n")
 }
 
-/** Range les octets dans des paquets ; un même contenu n'est écrit qu'une fois. */
-function rangeur(dossier) {
-  fs.mkdirSync(dossier, { recursive: true })
-  const places = new Map(), paquets = []
-  let contenu = [], taille = 0
-  const fermer = () => {
-    if (!contenu.length) return
-    const octets = Buffer.concat(contenu)
-    const nom = sha256(octets)
-    fs.writeFileSync(path.join(dossier, nom), octets)
-    paquets.push(nom)
-    contenu = []; taille = 0
+/** Packs the bytes into bundles; identical content is written only once. */
+function makePacker(folder) {
+  fs.mkdirSync(folder, { recursive: true })
+  const places = new Map(), bundles = []
+  let content = [], size = 0
+  const flush = () => {
+    if (!content.length) return
+    const bytes = Buffer.concat(content)
+    const name = sha256(bytes)
+    fs.writeFileSync(path.join(folder, name), bytes)
+    bundles.push(name)
+    content = []; size = 0
   }
-  const ajouter = (octets) => {
-    const sha = sha256(octets)
+  const add = (bytes) => {
+    const sha = sha256(bytes)
     if (!places.has(sha)) {
-      places.set(sha, { bundle: paquets.length, offset: taille })
-      contenu.push(octets)
-      if ((taille += octets.length) >= PAQUET) fermer()
+      places.set(sha, { bundle: bundles.length, offset: size })
+      content.push(bytes)
+      if ((size += bytes.length) >= BUNDLE_SIZE) flush()
     }
-    return { sha256: sha, size: octets.length, ...places.get(sha) }
+    return { sha256: sha, size: bytes.length, ...places.get(sha) }
   }
-  return { ajouter, fermer, paquets }
+  return { add, flush, bundles }
 }
 
-export function fabriquer(dossier, version, notes = "") {
-  const { gameId } = liaison() ?? {}
-  if (!gameId) throw new Error("Relie d'abord le Gateway : node relier.mjs")
-  const { ajouter, fermer, paquets } = rangeur(path.join("stockage", "paquets"))
+export function build(folder, version, notes = "") {
+  const { gameId } = pairing() ?? {}
+  if (!gameId) throw new Error("Pair the Gateway first: node pair.mjs")
+  const { add, flush, bundles } = makePacker(path.join("storage", "bundles"))
   const files = []
-  for (const e of fs.readdirSync(dossier, { recursive: true, withFileTypes: true })) {
+  for (const e of fs.readdirSync(folder, { recursive: true, withFileTypes: true })) {
     if (!e.isFile()) continue
-    const complet = path.join(e.parentPath, e.name)
-    const chemin = path.relative(dossier, complet).replaceAll("\\", "/")
-    if (/[\t\r\n]/.test(chemin)) throw new Error("Nom de fichier interdit : " + chemin)
-    const octets = fs.readFileSync(complet)
-    files.push(octets.length < GROS
-      ? { path: chemin, ...ajouter(octets) }
-      : { path: chemin, size: octets.length, sha256: sha256(octets), pieces: couper(octets).map(ajouter) })
+    const fullPath = path.join(e.parentPath, e.name)
+    const filePath = path.relative(folder, fullPath).replaceAll("\\", "/")
+    if (/[\t\r\n]/.test(filePath)) throw new Error("Forbidden file name: " + filePath)
+    const bytes = fs.readFileSync(fullPath)
+    files.push(bytes.length < LARGE
+      ? { path: filePath, ...add(bytes) }
+      : { path: filePath, size: bytes.length, sha256: sha256(bytes), pieces: splitBytes(bytes).map(add) })
   }
-  fermer()
+  flush()
 
   const release = {
     schema: 2, releaseId: "rel_" + crypto.randomBytes(8).toString("hex"), channel: "main", game: gameId, version,
-    files, deleted: [], notes, publishedAt: new Date().toISOString(), number: 1, bundles: paquets,
+    files, deleted: [], notes, publishedAt: new Date().toISOString(), number: 1, bundles: bundles,
   }
-  release.signature = signer(texteSigne(release), "base64")
-  fs.writeFileSync(path.join("stockage", "release.json.gz"), zlib.gzipSync(JSON.stringify(release)))
-  ecrire(path.join("stockage", "release-resume.json"), {
+  release.signature = signText(signedText(release), "base64")
+  fs.writeFileSync(path.join("storage", "release.json.gz"), zlib.gzipSync(JSON.stringify(release)))
+  writeJson(path.join("storage", "release-summary.json"), {
     latest: { releaseId: release.releaseId, version, size: files.reduce((t, f) => t + f.size, 0) },
     info: { id: release.releaseId, version, publishedAt: release.publishedAt },
   })
@@ -211,30 +213,30 @@ export function fabriquer(dossier, version, notes = "") {
 }
 
 if (process.argv[1]?.endsWith("release.mjs")) {
-  const [dossier, version, notes] = process.argv.slice(2)
-  if (!dossier || !version) throw new Error("Usage : node release.mjs <dossier du jeu> <version> [notes]")
-  const r = fabriquer(dossier, version, notes)
-  console.log(`Version ${version} : ${r.files.length} fichiers dans ${r.bundles.length} paquet(s).`)
+  const [folder, version, notes] = process.argv.slice(2)
+  if (!folder || !version) throw new Error("Usage: node release.mjs <game folder> <version> [notes]")
+  const r = build(folder, version, notes)
+  console.log(`Version ${version}: ${r.files.length} files in ${r.bundles.length} bundle(s).`)
 }
 ```
 
-Cet exemple prend **tout** le dossier et ne lit pas `.beq-ignore` : donne-lui un dossier propre. Il lit aussi chaque fichier en entier en mémoire, ce qui ne convient pas à un fichier de plusieurs gigaoctets.
+This example takes the **whole** folder and does not read `.beq-ignore`: give it a clean folder. It also reads each file entirely into memory, which does not suit a file of several gigabytes.
 
-Pour une vraie mise à jour, garde les paquets de la version précédente et n'ajoute que les morceaux nouveaux. Augmente `number` à chaque version et liste dans `deleted` les fichiers disparus.
+For a real update, keep the previous version's bundles and add only the new pieces. Increase `number` with each version and list the files that disappeared in `deleted`.
 
-## Règles sur les chemins
+## Rules for paths
 
-Un chemin est refusé s'il est absolu, contient `..`, `\` ou `:`, dépasse 400 caractères, finit par un point ou une espace, ou porte un nom réservé de Windows (`CON`, `NUL`, `COM1`…).
+A path is refused if it is absolute, contains `..`, `\` or `:`, is longer than 400 characters, ends with a dot or a space, or uses a name reserved by Windows (`CON`, `NUL`, `COM1`…).
 
-## Plusieurs systèmes
+## Several systems
 
-Un jeu natif a souvent un programme différent par système. Le launcher demande alors `releases/current?system=windows`, `mac` ou `linux`. Réponds avec la liste signée de ce système, et annonce les systèmes dans `systems` de `info` et de `releases/latest`. Un jeu web a une seule liste : laisse `systems` vide.
+A native game often has a different program per system. The launcher then asks for `releases/current?system=windows`, `mac` or `linux`. Answer with that system's signed list, and announce the systems in `systems` of `info` and of `releases/latest`. A web game has a single list: leave `systems` empty.
 
-## Quand trop de joueurs téléchargent
+## When too many players download
 
-Réponds `429` avec un en-tête `Retry-After`. Le launcher attend, puis reprend où il en était. Avant de redémarrer le Gateway, vérifie qu'aucun gros téléchargement n'est en cours.
+Answer `429` with a `Retry-After` header. The launcher waits, then resumes where it was. Before restarting the Gateway, check that no large download is in progress.
 
 ---
 
 <!-- nav -->
-[← 09 · Lancer le jeu](09-lancer-le-jeu.md) · [Sommaire](../README.md#sommaire) · [11 · Faire un client web →](11-client-web.md)
+[← 09 · Launching the game](09-launching-the-game.md) · [Contents](../README.md#table-of-contents) · [11 · Making a web client →](11-web-client.md)

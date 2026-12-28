@@ -1,5 +1,7 @@
 # 12 · Convertir son contenu
 
+[English](../12-converting-content.md) · **Français**
+
 Un navigateur ne lit plus Flash. Pour faire un [client web](11-client-web.md), les archives et les images du client d'origine doivent passer dans des formats actuels. La conversion se fait **une fois, sur ton PC** ; les joueurs reçoivent seulement le résultat.
 
 > Convertis uniquement du contenu dont tu as les droits. Tu es responsable de ce que ton Gateway distribue. Cette page explique une méthode ; elle ne fournit aucun fichier de jeu.
@@ -241,4 +243,4 @@ Le launcher n'impose pas ce manifeste : c'est ton client qui le lit. Lui a seule
 ---
 
 <!-- nav -->
-[← 11 · Faire un client web](11-client-web.md) · [Sommaire](../README.md#sommaire) · [13 · La boutique →](13-boutique.md)
+[← 11 · Faire un client web](11-client-web.md) · [Sommaire](../../README.fr.md#sommaire) · [13 · La boutique →](13-boutique.md)

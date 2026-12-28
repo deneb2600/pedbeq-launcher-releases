@@ -1,8 +1,10 @@
 # 08 · Les comptes de jeu
 
+[English](../08-accounts.md) · **Français**
+
 Un joueur Pedbeq peut avoir plusieurs comptes sur ton serveur. Ton Gateway garde le lien « ce joueur Pedbeq possède ces comptes de jeu » ; ton serveur de jeu garde les comptes eux-mêmes.
 
-<img src="../images/launcher-accounts.webp" alt="Les comptes de jeu d'un joueur dans le launcher" width="900">
+<img src="../../images/launcher-accounts.webp" alt="Les comptes de jeu d'un joueur dans le launcher" width="900">
 
 ## Le pont vers ton serveur de jeu
 
@@ -92,4 +94,4 @@ Une session dit **qui** est le joueur, pas ce qu'il possède. Chaque route qui r
 ---
 
 <!-- nav -->
-[← 07 · Remplir la page du jeu](07-contenu.md) · [Sommaire](../README.md#sommaire) · [09 · Lancer le jeu →](09-lancer-le-jeu.md)
+[← 07 · Remplir la page du jeu](07-contenu.md) · [Sommaire](../../README.fr.md#sommaire) · [09 · Lancer le jeu →](09-lancer-le-jeu.md)

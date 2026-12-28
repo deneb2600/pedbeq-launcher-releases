@@ -1,5 +1,7 @@
 # 16 · Entrer dans l'annuaire
 
+[English](../16-publishing.md) · **Français**
+
 Tant que tu n'as rien demandé, ton jeu est un brouillon : il marche, mais « Découvrir » ne le montre pas.
 
 ## Avant de demander
@@ -49,11 +51,11 @@ Certains sites et messageries bloquent les liens `pedbeq://`. Mets alors un lien
 
 **Mes serveurs → Notifications** te prévient, même launcher fermé, si le jeu s'arrête, si la machine ne répond plus, si le disque ou la mémoire se remplit, ou si une version est prête.
 
-<img src="../images/creator-alerts.webp" alt="Les notifications d'un serveur dans Mes serveurs" width="900">
+<img src="../../images/creator-alerts.webp" alt="Les notifications d'un serveur dans Mes serveurs" width="900">
 
 Pour les recevoir avec ton propre Gateway, envoie `alert-watch` après `welcome`, puis `server-alert` quand il se passe quelque chose ([référence](19-reference-api.md#connexion-permanente)).
 
 ---
 
 <!-- nav -->
-[← 15 · Tester avant de publier](15-tester.md) · [Sommaire](../README.md#sommaire) · [17 · Sécurité →](17-securite.md)
+[← 15 · Tester avant de publier](15-tester.md) · [Sommaire](../../README.fr.md#sommaire) · [17 · Sécurité →](17-securite.md)

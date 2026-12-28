@@ -1,10 +1,12 @@
 # 14 · Votes et classements
 
+[English](../14-votes-and-leaderboards.md) · **Français**
+
 Les deux sont facultatifs. Sans eux, réponds `404` et le reste du jeu marche normalement.
 
 ## Vote & gagne
 
-<img src="../images/launcher-votes.webp" alt="La page Vote & gagne d'un jeu" width="900">
+<img src="../../images/launcher-votes.webp" alt="La page Vote & gagne d'un jeu" width="900">
 
 ### Le déroulement
 
@@ -51,7 +53,7 @@ Un vote passe par `started`, puis `confirmed` et `final`. Il peut aussi finir en
 
 `kind` vaut `stat` pour des personnages, `group` pour des guildes ou alliances et `votes` pour les votants. `me` est la place du joueur connecté, ou `null`.
 
-<img src="../images/launcher-ranking.webp" alt="Le classement des personnages par niveau" width="900">
+<img src="../../images/launcher-ranking.webp" alt="Le classement des personnages par niveau" width="900">
 
 Conseils :
 
@@ -62,4 +64,4 @@ Conseils :
 ---
 
 <!-- nav -->
-[← 13 · La boutique](13-boutique.md) · [Sommaire](../README.md#sommaire) · [15 · Tester avant de publier →](15-tester.md)
+[← 13 · La boutique](13-boutique.md) · [Sommaire](../../README.fr.md#sommaire) · [15 · Tester avant de publier →](15-tester.md)

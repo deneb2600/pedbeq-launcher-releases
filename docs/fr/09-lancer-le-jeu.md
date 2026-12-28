@@ -1,5 +1,7 @@
 # 09 · Lancer le jeu
 
+[English](../09-launching-the-game.md) · **Français**
+
 Quand le joueur clique sur **Jouer**, le launcher envoie `POST launch` avec le compte choisi. Ta réponse dit où se connecter et avec quels arguments démarrer.
 
 ## Deux façons de connecter le joueur
@@ -12,7 +14,7 @@ Quand le joueur clique sur **Jouer**, le launcher envoie `POST launch` avec le c
 
 Dans les deux cas, le client envoie à ton serveur de jeu un **jeton à usage unique**, jamais le mot de passe.
 
-<img src="../images/gateway-settings-game.webp" alt="Le type de jeu et l'adresse de connexion dans le manager" width="900">
+<img src="../../images/gateway-settings-game.webp" alt="Le type de jeu et l'adresse de connexion dans le manager" width="900">
 
 ## Les arguments
 
@@ -47,7 +49,7 @@ Pour un client Dofus 2 avec Zaap (la valeur par défaut) :
 - Un connecteur inconnu annule le lancement.
 - Le Zaap ne démarre que si la ligne utilise un connecteur `zaap.`.
 
-<img src="../images/gateway-launch.webp" alt="Les arguments de lancement par système dans le manager" width="900">
+<img src="../../images/gateway-launch.webp" alt="Les arguments de lancement par système dans le manager" width="900">
 
 ## Le code
 
@@ -187,4 +189,4 @@ Quand le jeu se ferme, le launcher envoie `POST launch/end`. Un PC éteint d'un 
 ---
 
 <!-- nav -->
-[← 08 · Les comptes de jeu](08-comptes.md) · [Sommaire](../README.md#sommaire) · [10 · Publier une version →](10-releases.md)
+[← 08 · Les comptes de jeu](08-comptes.md) · [Sommaire](../../README.fr.md#sommaire) · [10 · Publier une version →](10-releases.md)

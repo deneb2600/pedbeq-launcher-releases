@@ -1,8 +1,10 @@
 # 13 · La boutique
 
+[English](../13-shop.md) · **Français**
+
 La boutique est à toi : l'argent arrive directement sur ton compte PayPal ou Stripe. Pedbeq ne le reçoit et ne le garde jamais.
 
-<img src="../images/launcher-shop.webp" alt="La boutique d'un jeu dans le launcher" width="900">
+<img src="../../images/launcher-shop.webp" alt="La boutique d'un jeu dans le launcher" width="900">
 
 ## Le déroulement
 
@@ -41,7 +43,7 @@ sequenceDiagram
 - `badge` : vide, `new`, `promo`, `limited`, `bestseller` ou `exclusive`.
 - Annonce toujours clairement ce que contient l'article, et les chances de chaque objet s'il y a du hasard.
 
-<img src="../images/gateway-shop.webp" alt="Les articles dans le manager" width="900">
+<img src="../../images/gateway-shop.webp" alt="Les articles dans le manager" width="900">
 
 ## La commande
 
@@ -115,4 +117,4 @@ Tu peux envoyer au Hub une copie de chaque commande, avec le message `transactio
 ---
 
 <!-- nav -->
-[← 12 · Convertir son contenu](12-convertir-le-contenu.md) · [Sommaire](../README.md#sommaire) · [14 · Votes et classements →](14-votes-et-classements.md)
+[← 12 · Convertir son contenu](12-convertir-le-contenu.md) · [Sommaire](../../README.fr.md#sommaire) · [14 · Votes et classements →](14-votes-et-classements.md)

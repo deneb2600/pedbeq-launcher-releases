@@ -1,5 +1,7 @@
 # 06 · Reconnaître les joueurs
 
+[English](../06-players-and-sessions.md) · **Français**
+
 Le joueur n'a pas de mot de passe à donner à ton Gateway. Le launcher apporte un **ticket** signé par le Hub ; tu le vérifies et tu ouvres une session.
 
 ## Ce que contient un ticket
@@ -105,4 +107,4 @@ Une durée de 7 jours après la dernière utilisation est un bon réglage. Si le
 ---
 
 <!-- nav -->
-[← 05 · Relier le Gateway à Pedbeq](05-relier-au-hub.md) · [Sommaire](../README.md#sommaire) · [07 · Remplir la page du jeu →](07-contenu.md)
+[← 05 · Relier le Gateway à Pedbeq](05-relier-au-hub.md) · [Sommaire](../../README.fr.md#sommaire) · [07 · Remplir la page du jeu →](07-contenu.md)

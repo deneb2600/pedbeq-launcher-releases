@@ -1,5 +1,7 @@
 # 01 · Comment Pedbeq fonctionne
 
+[English](../01-how-it-works.md) · **Français**
+
 Trois programmes travaillent ensemble. Tu n'en fournis qu'un : le Gateway, à côté de ton serveur de jeu.
 
 | Programme | À qui il est | Ce qu'il fait |
@@ -71,4 +73,4 @@ Le Gateway vérifie le ticket avec la clé publique du Hub, sans l'appeler. Si l
 ---
 
 <!-- nav -->
-[Sommaire](../README.md#sommaire) · [02 · Par où commencer →](02-demarrer.md)
+[Sommaire](../../README.fr.md#sommaire) · [02 · Par où commencer →](02-demarrer.md)

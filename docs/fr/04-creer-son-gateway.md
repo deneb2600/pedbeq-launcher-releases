@@ -1,5 +1,7 @@
 # 04 · Le petit Gateway d'exemple
 
+[English](../04-build-your-gateway.md) · **Français**
+
 Un Gateway est un serveur web qui répond en JSON. Celui-ci tient en quelques petits fichiers, sans paquet à installer. Il sert à comprendre et à tester ; [ce qui lui manque](#ce-qui-manque-pour-la-production) est listé en bas.
 
 ## Les fichiers
@@ -193,4 +195,4 @@ Ouvre `http://127.0.0.1:8080/gateway/v1/info`. `gameId` vaut `null` : c'est norm
 ---
 
 <!-- nav -->
-[← 03 · Mettre son Gateway en ligne](03-heberger.md) · [Sommaire](../README.md#sommaire) · [05 · Relier le Gateway à Pedbeq →](05-relier-au-hub.md)
+[← 03 · Mettre son Gateway en ligne](03-heberger.md) · [Sommaire](../../README.fr.md#sommaire) · [05 · Relier le Gateway à Pedbeq →](05-relier-au-hub.md)

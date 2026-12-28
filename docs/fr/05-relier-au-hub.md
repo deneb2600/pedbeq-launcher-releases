@@ -1,5 +1,7 @@
 # 05 · Relier le Gateway à Pedbeq
 
+[English](../05-link-to-pedbeq.md) · **Français**
+
 La liaison se fait une seule fois. Elle donne au Gateway son identité et crée ton jeu en **brouillon** : toi seul le vois dans « Mes serveurs ».
 
 ```mermaid
@@ -113,9 +115,9 @@ Le mot de passe sert une fois et n'est écrit nulle part. Un compte créé avec 
 
 Dans le manager de Pedbeq, la même opération se fait avec le bouton **Se connecter à Pedbeq** :
 
-<img src="../images/gateway-not-linked.webp" alt="La vue d'ensemble d'un Gateway pas encore relié" width="900">
+<img src="../../images/gateway-not-linked.webp" alt="La vue d'ensemble d'un Gateway pas encore relié" width="900">
 
-<img src="../images/gateway-connect.webp" alt="La fenêtre Se connecter à Pedbeq du manager" width="900">
+<img src="../../images/gateway-connect.webp" alt="La fenêtre Se connecter à Pedbeq du manager" width="900">
 
 ## La connexion permanente
 
@@ -220,4 +222,4 @@ Le Hub répond par `result` avec `for: "profile"`. Erreurs possibles : `invalid-
 ---
 
 <!-- nav -->
-[← 04 · Le petit Gateway d'exemple](04-creer-son-gateway.md) · [Sommaire](../README.md#sommaire) · [06 · Reconnaître les joueurs →](06-joueurs-et-sessions.md)
+[← 04 · Le petit Gateway d'exemple](04-creer-son-gateway.md) · [Sommaire](../../README.fr.md#sommaire) · [06 · Reconnaître les joueurs →](06-joueurs-et-sessions.md)

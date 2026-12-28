@@ -1,5 +1,7 @@
 # 15 · Tester avant de publier
 
+[English](../15-testing.md) · **Français**
+
 Teste dans cet ordre. Chaque étape vérifie une seule chose, donc une panne est facile à situer.
 
 ## 1. Le Gateway tout seul
@@ -15,7 +17,7 @@ Vérifie aussi un refus : `GET accounts` sans jeton doit répondre `401`, et une
 
 Dans le launcher, **Mes serveurs → ton jeu → Jeu local** lance ton dossier de travail sur le serveur de ton PC. Rien n'est publié et personne d'autre ne le voit.
 
-<img src="../images/creator-local.webp" alt="La page Jeu local de Mes serveurs" width="900">
+<img src="../../images/creator-local.webp" alt="La page Jeu local de Mes serveurs" width="900">
 
 1. Choisis le dossier du jeu.
 2. Écris l'adresse du serveur, par exemple `127.0.0.1:5555`, puis clique sur **Tester**.
@@ -62,4 +64,4 @@ Demande à un ami, sur un PC qui n'a jamais eu ton jeu :
 ---
 
 <!-- nav -->
-[← 14 · Votes et classements](14-votes-et-classements.md) · [Sommaire](../README.md#sommaire) · [16 · Entrer dans l'annuaire →](16-publier.md)
+[← 14 · Votes et classements](14-votes-et-classements.md) · [Sommaire](../../README.fr.md#sommaire) · [16 · Entrer dans l'annuaire →](16-publier.md)

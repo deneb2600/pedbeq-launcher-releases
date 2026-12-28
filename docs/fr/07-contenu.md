@@ -1,8 +1,10 @@
 # 07 · Remplir la page du jeu
 
+[English](../07-content.md) · **Français**
+
 Tout ce que montre la page de ton jeu vient de ton Gateway : tu changes un texte, le launcher l'affiche.
 
-<img src="../images/gateway-card.webp" alt="La page Fiche et images du manager" width="900">
+<img src="../../images/gateway-card.webp" alt="La page Fiche et images du manager" width="900">
 
 ## Le contenu de l'exemple
 
@@ -112,7 +114,7 @@ Pour l'annuaire, le Hub reçoit `iconUrl` et `coverUrl` dans [`profile`](05-reli
 
 `GET news` accepte `offset`, `limit` et `featured` (`1` : seulement le carrousel, `0` : seulement les autres). Le corps est en Markdown.
 
-<img src="../images/gateway-news.webp" alt="La liste des actualités dans le manager" width="900">
+<img src="../../images/gateway-news.webp" alt="La liste des actualités dans le manager" width="900">
 
 Si `commentsEnabled` ou `reactionsEnabled` vaut `true`, ajoute aussi les routes `news/{id}/social`, `reaction` et `comments` ([référence](19-reference-api.md#contenu-public)).
 
@@ -133,4 +135,4 @@ Le launcher ajoute `?lang=fr` (ou `en`, `es`…) à ses demandes. Réponds dans 
 ---
 
 <!-- nav -->
-[← 06 · Reconnaître les joueurs](06-joueurs-et-sessions.md) · [Sommaire](../README.md#sommaire) · [08 · Les comptes de jeu →](08-comptes.md)
+[← 06 · Reconnaître les joueurs](06-joueurs-et-sessions.md) · [Sommaire](../../README.fr.md#sommaire) · [08 · Les comptes de jeu →](08-comptes.md)

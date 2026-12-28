@@ -1,5 +1,7 @@
 # 18 · Dépannage et questions
 
+[English](../18-troubleshooting.md) · **Français**
+
 ## Mon jeu est « hors ligne »
 
 1. Ouvre `/gateway/v1/health` depuis un autre réseau. Rien ? Le problème est ton domaine, ton pare-feu ou ton proxy ([page 03](03-heberger.md)).
@@ -56,4 +58,4 @@
 ---
 
 <!-- nav -->
-[← 17 · Sécurité](17-securite.md) · [Sommaire](../README.md#sommaire) · [19 · Référence de l'API →](19-reference-api.md)
+[← 17 · Sécurité](17-securite.md) · [Sommaire](../../README.fr.md#sommaire) · [19 · Référence de l'API →](19-reference-api.md)

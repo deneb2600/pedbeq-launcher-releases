@@ -1,5 +1,7 @@
 # 02 · Par où commencer
 
+[English](../02-getting-started.md) · **Français**
+
 ## Ce qu'il te faut
 
 - un compte Pedbeq, créé dans le launcher ;
@@ -38,15 +40,15 @@ La boutique et les votes sont facultatifs. Ajoute-les quand le reste est stable.
 
 Dans le launcher : ton profil, puis **Mes serveurs**. Tes jeux y apparaissent dès que la liaison est faite.
 
-<img src="../images/creator-servers.webp" alt="Mes serveurs, dans le profil du launcher" width="900">
+<img src="../../images/creator-servers.webp" alt="Mes serveurs, dans le profil du launcher" width="900">
 
 ## Et le Gateway sur les captures ?
 
 Cette documentation montre aussi des captures du Gateway de Pedbeq et de son manager. Elles servent d'exemple : le programme complet n'est pas fourni ici, et le tien peut avoir une autre interface, ou aucune. Un fichier de réglages suffit pour débuter.
 
-<img src="../images/gateway-dashboard.webp" alt="Le tableau de bord du manager d'un Gateway" width="900">
+<img src="../../images/gateway-dashboard.webp" alt="Le tableau de bord du manager d'un Gateway" width="900">
 
 ---
 
 <!-- nav -->
-[← 01 · Comment Pedbeq fonctionne](01-comprendre.md) · [Sommaire](../README.md#sommaire) · [03 · Mettre son Gateway en ligne →](03-heberger.md)
+[← 01 · Comment Pedbeq fonctionne](01-comprendre.md) · [Sommaire](../../README.fr.md#sommaire) · [03 · Mettre son Gateway en ligne →](03-heberger.md)

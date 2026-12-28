@@ -1,5 +1,7 @@
 # 19 · Référence de l'API
 
+[English](../19-api-reference.md) · **Français**
+
 Version du protocole : **1**. Tout est en JSON `camelCase`. Les champs vides peuvent être absents.
 
 ## Erreurs
@@ -182,4 +184,4 @@ Facultatif : ces routes servent à « Mes serveurs » dans le launcher. Après l
 ---
 
 <!-- nav -->
-[← 18 · Dépannage et questions](18-depannage.md) · [Sommaire](../README.md#sommaire)
+[← 18 · Dépannage et questions](18-depannage.md) · [Sommaire](../../README.fr.md#sommaire)

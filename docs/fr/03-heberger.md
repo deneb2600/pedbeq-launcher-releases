@@ -1,5 +1,7 @@
 # 03 · Mettre son Gateway en ligne
 
+[English](../03-hosting.md) · **Français**
+
 Le launcher doit pouvoir joindre ton Gateway par une adresse publique en HTTPS. Le plus simple : ton programme écoute en HTTP sur la machine, et un proxy s'occupe du certificat.
 
 ```mermaid
@@ -81,7 +83,7 @@ La connexion permanente vers le Hub part de ton Gateway : elle ne demande aucun 
 
 L'adresse publique se règle dans **Réglages → Adresses**.
 
-<img src="../images/gateway-addresses.webp" alt="Le réglage de l'adresse publique du Gateway" width="900">
+<img src="../../images/gateway-addresses.webp" alt="Le réglage de l'adresse publique du Gateway" width="900">
 
 ## Vérifier
 
@@ -96,4 +98,4 @@ Depuis un autre réseau, par exemple un téléphone en 4G, ouvre `https://gatewa
 ---
 
 <!-- nav -->
-[← 02 · Par où commencer](02-demarrer.md) · [Sommaire](../README.md#sommaire) · [04 · Le petit Gateway d'exemple →](04-creer-son-gateway.md)
+[← 02 · Par où commencer](02-demarrer.md) · [Sommaire](../../README.fr.md#sommaire) · [04 · Le petit Gateway d'exemple →](04-creer-son-gateway.md)

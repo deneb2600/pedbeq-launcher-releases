@@ -1,5 +1,7 @@
 # 11 · Faire un client web
 
+[English](../11-web-client.md) · **Français**
+
 Un client web est un jeu écrit en HTML, JavaScript et WebGL. Le launcher l'ouvre lui-même dans un onglet : un seul client suffit alors pour Windows, Mac et Linux.
 
 ## Pourquoi pas un simple site ?
@@ -193,4 +195,4 @@ La suite : [convertir le contenu du jeu](12-convertir-le-contenu.md) dans des fo
 ---
 
 <!-- nav -->
-[← 10 · Publier une version](10-releases.md) · [Sommaire](../README.md#sommaire) · [12 · Convertir son contenu →](12-convertir-le-contenu.md)
+[← 10 · Publier une version](10-releases.md) · [Sommaire](../../README.fr.md#sommaire) · [12 · Convertir son contenu →](12-convertir-le-contenu.md)

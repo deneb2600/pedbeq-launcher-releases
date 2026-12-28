@@ -4,105 +4,107 @@
 
 **Focus on your game.**
 
-Un seul launcher pour jouer, discuter et retrouver tous tes serveurs.<br>
-Windows · Mac · Linux — français, anglais, espagnol, portugais, allemand, arabe
+One launcher to play, chat and find all your servers.<br>
+Windows · Mac · Linux — English, French, Spanish, Portuguese, German, Arabic
 
-[Télécharger le launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Site Pedbeq](https://pedbeq.com) · [Connecter mon jeu](docs/02-demarrer.md) · [Sommaire](#sommaire)
+**English** · [Français](README.fr.md)
 
-<img src="images/launcher-game.webp" alt="La page d'un jeu dans le launcher Pedbeq" width="900">
+[Download the launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Pedbeq website](https://pedbeq.com) · [Connect my game](docs/02-getting-started.md) · [Table of contents](#table-of-contents)
+
+<img src="images/launcher-game.webp" alt="A game page in the Pedbeq launcher" width="900">
 
 </div>
 
-Les joueurs ont un seul compte pour tous les serveurs. Les créateurs gardent leur serveur, leurs comptes de jeu et leur boutique : Pedbeq s'y connecte, il ne les remplace pas.
+Players have a single account for every server. Creators keep their own server, game accounts and shop: Pedbeq connects to them, it does not replace them.
 
-> Tu es créateur et tu veux que ton jeu soit dans le launcher ? Commence par [Par où commencer](docs/02-demarrer.md).
+> Are you a creator who wants your game in the launcher? Start with [Getting started](docs/02-getting-started.md).
 
-## Ce que le launcher offre aux joueurs
+## What the launcher gives players
 
-### Plusieurs jeux et plusieurs comptes en même temps
+### Several games and accounts at the same time
 
-Chaque compte s'ouvre dans son onglet, avec son nom et sa couleur. Deux onglets peuvent se mettre côte à côte, ou sortir dans leur propre fenêtre.
+Each account opens in its own tab, with its name and colour. Two tabs can sit side by side, or move out into their own window.
 
-<img src="images/tabs-split.webp" alt="Deux comptes ouverts côte à côte dans la même fenêtre" width="900">
+<img src="images/tabs-split.webp" alt="Two accounts open side by side in the same window" width="900">
 
-### Un chat commun à tous les serveurs
+### One chat for every server
 
-Salons par langue, messages privés, amis, mentions, GIF et notifications. Le chat s'ouvre par-dessus n'importe quelle page.
+Rooms by language, private messages, friends, mentions, GIFs and notifications. The chat opens on top of any page.
 
-<img src="images/launcher-chat.webp" alt="Le chat Pedbeq ouvert à droite de la page Découvrir" width="900">
+<img src="images/launcher-chat.webp" alt="The Pedbeq chat open to the right of the Discover page" width="900">
 
-### Un annuaire de serveurs
+### A server directory
 
-« Découvrir » montre les jeux publiés, leur état et leurs joueurs en ligne. Un jeu s'ouvre aussi par son adresse ou par un lien `pedbeq://`.
+"Discover" shows the published games, their status and their online players. A game can also be opened by its address or with a `pedbeq://` link.
 
-<img src="images/launcher-discover.webp" alt="La page Découvrir avec plusieurs serveurs" width="900">
+<img src="images/launcher-discover.webp" alt="The Discover page with several servers" width="900">
 
-### Une page complète pour chaque jeu
+### A complete page for each game
 
-| Comptes de jeu | Boutique |
+| Game accounts | Shop |
 |---|---|
-| <img src="images/launcher-accounts.webp" alt="Les comptes de jeu et leurs personnages"> | <img src="images/launcher-shop.webp" alt="La boutique d'un jeu"> |
-| **Vote & gagne** | **Classements** |
-| <img src="images/launcher-votes.webp" alt="La page de vote et ses récompenses"> | <img src="images/launcher-ranking.webp" alt="Le classement des personnages"> |
-| **Aide, documentation et FAQ** | **Profil, niveaux et badges** |
-| <img src="images/launcher-help.webp" alt="La page d'aide d'un jeu"> | <img src="images/launcher-profile.webp" alt="Le profil d'un joueur"> |
+| <img src="images/launcher-accounts.webp" alt="Game accounts and their characters"> | <img src="images/launcher-shop.webp" alt="A game's shop"> |
+| **Vote & win** | **Leaderboards** |
+| <img src="images/launcher-votes.webp" alt="The vote page and its rewards"> | <img src="images/launcher-ranking.webp" alt="The character leaderboard"> |
+| **Help, documentation and FAQ** | **Profile, levels and badges** |
+| <img src="images/launcher-help.webp" alt="A game's help page"> | <img src="images/launcher-profile.webp" alt="A player's profile"> |
 
-### Des mises à jour légères et vérifiées
+### Light, verified updates
 
-Le launcher télécharge seulement les morceaux qui ont changé, reprend après une coupure et répare un jeu abîmé. Chaque version est signée par le serveur du créateur : une version modifiée en route est refusée.
+The launcher downloads only the pieces that changed, resumes after a disconnection and repairs a damaged game. Every version is signed by the creator's server: a version modified on the way is refused.
 
-## Ce que le launcher offre aux créateurs
+## What the launcher gives creators
 
-« Mes serveurs » suit la machine, lance le jeu en local, envoie les nouvelles versions et prévient en cas de panne.
+"My servers" watches the machine, runs the game locally, sends new versions and warns you when something breaks.
 
-| Suivre le serveur | Envoyer une version |
+| Watch the server | Send a version |
 |---|---|
-| <img src="images/creator-general.webp" alt="Mes serveurs, page Général"> | <img src="images/creator-releases.webp" alt="Mes serveurs, page Releases"> |
+| <img src="images/creator-general.webp" alt="My servers, General page"> | <img src="images/creator-releases.webp" alt="My servers, Releases page"> |
 
-*Les captures montrent des jeux, des joueurs et des chiffres d'exemple.*
+*The screenshots show the French interface, with example games, players and numbers.*
 
-## Sommaire
+## Table of contents
 
-### 1. Comprendre et préparer
+### 1. Understand and prepare
 
-| Page | Ce que tu y trouves |
+| Page | What you will find |
 |---|---|
-| [01 · Comment Pedbeq fonctionne](docs/01-comprendre.md) | Le Hub, le Gateway, le launcher, et qui parle à qui |
-| [02 · Par où commencer](docs/02-demarrer.md) | Ce qu'il te faut et la liste des étapes, dans l'ordre |
-| [03 · Mettre son Gateway en ligne](docs/03-heberger.md) | Domaine, HTTPS, proxy, Cloudflare |
+| [01 · How Pedbeq works](docs/01-how-it-works.md) | The Hub, the Gateway, the launcher, and who talks to whom |
+| [02 · Getting started](docs/02-getting-started.md) | What you need and the list of steps, in order |
+| [03 · Putting your Gateway online](docs/03-hosting.md) | Domain, HTTPS, proxy, Cloudflare |
 
-### 2. Créer son Gateway
+### 2. Build your Gateway
 
-| Page | Ce que tu y trouves |
+| Page | What you will find |
 |---|---|
-| [04 · Le petit Gateway d'exemple](docs/04-creer-son-gateway.md) | Un serveur qui répond au launcher, sans aucun paquet à installer |
-| [05 · Relier le Gateway à Pedbeq](docs/05-relier-au-hub.md) | La clé, le code de liaison et la connexion permanente |
-| [06 · Reconnaître les joueurs](docs/06-joueurs-et-sessions.md) | Vérifier un ticket, ouvrir une session |
-| [07 · Remplir la page du jeu](docs/07-contenu.md) | Fiche, images, actualités, documentation, aide |
-| [08 · Les comptes de jeu](docs/08-comptes.md) | Créer, relier, lister les comptes et les personnages |
+| [04 · The small example Gateway](docs/04-build-your-gateway.md) | A server that answers the launcher, with no package to install |
+| [05 · Linking the Gateway to Pedbeq](docs/05-link-to-pedbeq.md) | The key, the pairing code and the permanent connection |
+| [06 · Recognising players](docs/06-players-and-sessions.md) | Checking a ticket, opening a session |
+| [07 · Filling the game page](docs/07-content.md) | Card, images, news, documentation, help |
+| [08 · Game accounts](docs/08-accounts.md) | Creating, linking and listing accounts and characters |
 
-### 3. Lancer et distribuer le jeu
+### 3. Launch and distribute the game
 
-| Page | Ce que tu y trouves |
+| Page | What you will find |
 |---|---|
-| [09 · Lancer le jeu](docs/09-lancer-le-jeu.md) | Arguments, ticket de connexion, Zaap |
-| [10 · Publier une version](docs/10-releases.md) | Fiche de lancement, `.beq-ignore`, découpage, signature |
-| [11 · Faire un client web](docs/11-client-web.md) | Un jeu en page web : connexion TCP, fichiers, onglets |
-| [12 · Convertir son contenu](docs/12-convertir-le-contenu.md) | D2P, SWF, SWL, polices et vidéos vers des formats web |
+| [09 · Launching the game](docs/09-launching-the-game.md) | Arguments, login ticket, Zaap |
+| [10 · Publishing a version](docs/10-releases.md) | Launch sheet, `.beq-ignore`, splitting, signature |
+| [11 · Making a web client](docs/11-web-client.md) | A game as a web page: TCP connection, files, tabs |
+| [12 · Converting your content](docs/12-converting-content.md) | D2P, SWF, SWL, fonts and videos to web formats |
 
-### 4. Faire vivre le serveur
+### 4. Run the server
 
-| Page | Ce que tu y trouves |
+| Page | What you will find |
 |---|---|
-| [13 · La boutique](docs/13-boutique.md) | Catalogue, commandes, paiement, livraison |
-| [14 · Votes et classements](docs/14-votes-et-classements.md) | Vote & gagne et classements |
-| [15 · Tester avant de publier](docs/15-tester.md) | Essais en local, puis par adresse |
-| [16 · Entrer dans l'annuaire](docs/16-publier.md) | Proposer le jeu, états, liens de partage |
+| [13 · The shop](docs/13-shop.md) | Catalogue, orders, payment, delivery |
+| [14 · Votes and leaderboards](docs/14-votes-and-leaderboards.md) | Vote & win and leaderboards |
+| [15 · Testing before you publish](docs/15-testing.md) | Local tests, then by address |
+| [16 · Joining the directory](docs/16-publishing.md) | Submitting the game, statuses, share links |
 
-### 5. À garder sous la main
+### 5. Keep at hand
 
-| Page | Ce que tu y trouves |
+| Page | What you will find |
 |---|---|
-| [17 · Sécurité](docs/17-securite.md) | Ce qui doit rester secret et ce qu'il faut limiter |
-| [18 · Dépannage et questions](docs/18-depannage.md) | Les erreurs courantes et leur cause |
-| [19 · Référence de l'API](docs/19-reference-api.md) | Toutes les routes et tous les messages |
+| [17 · Security](docs/17-security.md) | What must stay secret and what to limit |
+| [18 · Troubleshooting and questions](docs/18-troubleshooting.md) | Common errors and their cause |
+| [19 · API reference](docs/19-api-reference.md) | Every route and every message |
