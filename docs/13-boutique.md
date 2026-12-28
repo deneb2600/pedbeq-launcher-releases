@@ -1,0 +1,118 @@
+# 13 · La boutique
+
+La boutique est à toi : l'argent arrive directement sur ton compte PayPal ou Stripe. Pedbeq ne le reçoit et ne le garde jamais.
+
+<img src="../images/launcher-shop.webp" alt="La boutique d'un jeu dans le launcher" width="900">
+
+## Le déroulement
+
+```mermaid
+sequenceDiagram
+  participant L as Launcher
+  participant G as Ton Gateway
+  participant P as PayPal ou Stripe
+  participant J as Serveur de jeu
+  L->>G: shop/orders (article, compte)
+  G->>P: crée un paiement
+  G-->>L: commande et page de paiement
+  L->>P: le joueur paie dans son navigateur
+  P->>G: webhook signé « payé »
+  G->>J: donne l'objet
+  L->>G: où en est ma commande ?
+  G-->>L: livrée
+```
+
+## Le catalogue
+
+`GET shop/catalogue` rend `{ categories, products, banners }`. Un article :
+
+```json
+{
+  "id": 1, "name": "Pack de départ", "subtitle": "Pour bien commencer", "description": "Contenu du pack…",
+  "image": "/gateway/v1/assets/<sha256>", "category": "Packs", "categoryId": 1,
+  "paymentKind": "money", "provider": "stripe", "currency": "EUR", "priceMinor": 499, "originalPrice": 0,
+  "token": null, "tokenQuantity": 0, "badge": "new", "featured": true, "endsAt": 0,
+  "deliveries": [{ "handler": "item", "item": { "gid": 1001, "name": "Potion", "iconId": 1001 }, "quantity": 10 }]
+}
+```
+
+- `priceMinor` est en **centimes** : `499` = 4,99 €. N'utilise jamais de nombre à virgule pour un prix.
+- `paymentKind` vaut `money` (argent) ou `game` (monnaie du jeu, décrite par `token` et `tokenQuantity`).
+- `badge` : vide, `new`, `promo`, `limited`, `bestseller` ou `exclusive`.
+- Annonce toujours clairement ce que contient l'article, et les chances de chaque objet s'il y a du hasard.
+
+<img src="../images/gateway-shop.webp" alt="Les articles dans le manager" width="900">
+
+## La commande
+
+`POST shop/orders` reçoit `{ productId, accountId, characterId, pay, provider }` et rend `{ order, error }`.
+
+```mermaid
+stateDiagram-v2
+  [*] --> pending
+  pending --> paid: webhook vérifié
+  pending --> expired
+  pending --> failed
+  paid --> delivered: objet donné
+  paid --> delivery_failed: à reprendre
+  delivery_failed --> delivered
+  delivered --> refunded
+  delivered --> disputed
+  disputed --> charged_back
+```
+
+Dans le JSON, les noms ont un tiret : `delivery-failed`, `charged-back`, et aussi `partially-refunded`. Une commande contient `orderId`, `productId`, `productName`, `gameAccountId`, `characterName`, `paymentKind`, `method`, `amountMinor`, `currency`, `tokenGid`, `tokenQuantity`, `status`, `checkoutUrl`, `error`, `createdAt` et `updatedAt`.
+
+Règle importante : **le launcher envoie un numéro d'article, jamais un prix.** Le prix se lit dans ta base.
+
+## Le webhook
+
+C'est la seule preuve d'un paiement. Le retour du joueur sur la page « merci » n'en est pas une : il peut ouvrir cette adresse sans payer.
+
+Pour Stripe, la signature se vérifie sur les **octets reçus**, avant de lire le JSON :
+
+```js
+import crypto from "node:crypto"
+
+export function webhookStripeValide(enTete, octets, secret, maintenant = Date.now() / 1000) {
+  const champs = String(enTete ?? "").split(",").map((c) => c.split("="))
+  const t = Number(champs.find(([cle]) => cle === "t")?.[1])
+  if (!t || Math.abs(maintenant - t) > 300) return false
+  const attendu = crypto.createHmac("sha256", secret).update(`${t}.`).update(octets).digest()
+  return champs.filter(([cle]) => cle === "v1").some(([, valeur]) => {
+    const recu = Buffer.from(valeur ?? "", "hex")
+    return recu.length === attendu.length && crypto.timingSafeEqual(recu, attendu)
+  })
+}
+```
+
+Ensuite, dans cet ordre :
+
+1. l'événement est-il déjà traité ? Un prestataire envoie souvent deux fois le même. Réponds `200` et arrête-toi ;
+2. la commande existe-t-elle, avec le **même montant** et la même devise ?
+3. passe la commande à `paid` et enregistre-la ;
+4. donne l'objet, puis passe à `delivered`.
+
+Pour PayPal, vérifie l'événement avec leur API « verify webhook signature », ou relis la commande chez eux.
+
+## Donner l'objet une seule fois
+
+Entre « payé » et « livré », une panne est toujours possible. Donne à chaque livraison une référence unique, par exemple `commande-123-1`, et demande à ton serveur de jeu de refuser une référence déjà utilisée. Tu peux alors réessayer sans risque de donner deux fois.
+
+Livre de préférence dans une fenêtre de cadeaux ou une banque de compte : écrire dans l'inventaire d'un personnage connecté se perd souvent.
+
+## Avant d'ouvrir la vente
+
+- Teste avec les clés de test du prestataire, y compris un remboursement.
+- Garde les clés secrètes hors du dépôt et hors des journaux.
+- Prévois quoi faire en cas de litige : reprendre l'objet, bloquer le compte, ou rien.
+- Renseigne-toi sur tes obligations : conditions de vente, remboursement, TVA, joueurs mineurs, et droit de vendre ce contenu.
+
+## Historique du joueur
+
+Tu peux envoyer au Hub une copie de chaque commande, avec le message `transaction` ([référence](19-reference-api.md#connexion-permanente)). Le joueur retrouve alors ses achats dans son profil Pedbeq.
+
+---
+
+<!-- nav -->
+[← 12 · Convertir son contenu](12-convertir-le-contenu.md) · [Sommaire](../README.md#sommaire) · [14 · Votes et classements →](14-votes-et-classements.md)
