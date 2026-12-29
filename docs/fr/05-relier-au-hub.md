@@ -1,6 +1,6 @@
 # 05 · Relier le Gateway à Pedbeq
 
-[English](../05-link-to-pedbeq.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../05-link-to-pedbeq.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 La liaison se fait une seule fois. Elle donne au Gateway son identité et crée ton jeu en **brouillon** : toi seul le vois dans « Mes serveurs ».
 

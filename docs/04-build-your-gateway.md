@@ -1,6 +1,6 @@
 # 04 · The small example Gateway
 
-**English** · [Français](fr/04-creer-son-gateway.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/04-creer-son-gateway.md)
 
 A Gateway is a web server that answers in JSON. This one fits in a few small files, with no package to install. It is meant for understanding and testing; [what it lacks](#what-is-missing-for-production) is listed at the bottom.
 
@@ -17,8 +17,11 @@ Create a folder, then copy each block into the file named on its first line.
 | `content.mjs` | The card and the texts | [07](07-content.md) |
 | `game.mjs` | The bridge to your game server | [08](08-accounts.md) |
 | `two-step.mjs` | Two-step verification of game accounts | [08](08-accounts.md#two-step-verification) |
+| `bans.mjs`, `ban.mjs` | Banning a player | [08](08-accounts.md#banning-a-player) |
 | `launch.mjs`, `internal.mjs` | Launch, Zaap and token exchange | [09](09-launching-the-game.md) |
 | `release.mjs` | Building a version | [10](10-releases.md) |
+| `discord.mjs` | Optional: sharing news on Discord | [07](07-content.md#sharing-on-discord) |
+| `backup.sh` | Automatic backups | [17](17-security.md#backups) |
 
 ## The settings
 
@@ -60,6 +63,7 @@ import { openSession, sessionOf } from "./sessions.mjs"
 import * as content from "./content.mjs"
 import * as game from "./game.mjs"
 import * as launch from "./launch.mjs"
+import { banReason } from "./bans.mjs"
 import { startLink } from "./link.mjs"
 import "./internal.mjs"
 
@@ -81,6 +85,14 @@ async function readBody(req) {
 function player(req) {
   const s = sessionOf(req.headers.authorization)
   if (!s) throw new Refusal(401, "unauthorized", "session")
+  return s
+}
+
+/** The same, unless you banned this player: for creating, linking and playing. */
+function allowed(req) {
+  const s = player(req)
+  const reason = banReason(s.pedbeqId)
+  if (reason !== null) throw new Refusal(403, "banned-by-creator", reason)
   return s
 }
 
@@ -147,12 +159,14 @@ async function respond(req, res) {
   // Players
   if (route === "POST session") return json(check(openSession((await readBody(req)).ticket)))
   if (route === "GET accounts") return json(game.accountsOf(player(req).pedbeqId))
-  if (route === "POST accounts/create") { const s = player(req); return json(check(game.createAccount(s.pedbeqId, await readBody(req))), 201) }
-  if (route === "POST accounts/link") { const s = player(req); return json(check(game.linkAccount(s.pedbeqId, await readBody(req)))) }
+  if (route === "POST accounts/create") { const s = allowed(req); return json(check(game.createAccount(s.pedbeqId, await readBody(req))), 201) }
+  if (route === "POST accounts/link") { const s = allowed(req); return json(check(game.linkAccount(s.pedbeqId, await readBody(req)))) }
+  if (route === "POST accounts/password") { const s = player(req); return json(check(game.changePassword(s.pedbeqId, await readBody(req)))) }
+  if (route === "POST accounts/delete") { const s = player(req); return json(check(game.deleteAccount(s.pedbeqId, await readBody(req)))) }
   if ((m = /^GET accounts\/(\d+)\/characters$/.exec(route))) return json(check(game.characters(player(req).pedbeqId, Number(m[1]))))
   if ((m = /^GET accounts\/(\d+)\/totp$/.exec(route))) return json(check(game.twoStepState(player(req).pedbeqId, Number(m[1]))))
   if ((m = /^POST accounts\/totp\/(begin|enable|disable)$/.exec(route))) { const s = player(req); return json(check(game.twoStepAction(s.pedbeqId, m[1], await readBody(req)))) }
-  if (route === "POST launch") { const s = player(req); return json(check(launch.start(s.pedbeqId, await readBody(req)))) }
+  if (route === "POST launch") { const s = allowed(req); return json(check(launch.start(s.pedbeqId, await readBody(req)))) }
   if (route === "POST launch/end") { const s = player(req); return json(launch.finish(s.pedbeqId, await readBody(req))) }
   if ((m = /^POST zaap\/(\w+)$/.exec(route))) { const s = player(req); return json(check(launch.zaap(s.pedbeqId, m[1], (await readBody(req)).arguments ?? []))) }
 
@@ -191,9 +205,9 @@ Open `http://127.0.0.1:8080/gateway/v1/info`. `gameId` is `null`: that is normal
 
 - a real database instead of JSON files and memory;
 - a limit on attempts per IP address and per account ([page 17](17-security.md));
-- bans, password change and account deletion;
+- an administration page: here, bans are typed on the command line;
 - the shop and the votes, if you want them;
-- backups, above all of `gateway-key.pem` and `pairing.json`.
+- [automatic backups](17-security.md#backups), above all of `gateway-key.pem` and `pairing.json`.
 
 ---
 

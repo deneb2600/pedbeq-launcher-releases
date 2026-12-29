@@ -1,6 +1,6 @@
 # 06 · Recognising players
 
-**English** · [Français](fr/06-joueurs-et-sessions.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/06-joueurs-et-sessions.md)
 
 Players have no password to give to your Gateway. The launcher brings a **ticket** signed by the Hub; you check it and open a session.
 
@@ -28,6 +28,7 @@ You need **all** of them. Forgetting one opens a door.
 ```js
 // file: sessions.mjs
 import crypto from "node:crypto"
+import { banReason, remember } from "./bans.mjs"
 import { pairing } from "./settings.mjs"
 
 const HEADER = Buffer.from('{"alg":"ES256","typ":"JWT"}').toString("base64url")
@@ -68,7 +69,9 @@ export function openSession(ticket) {
   const token = crypto.randomBytes(32).toString("base64url")
   const expires = now() + LIFETIME
   sessions.set(fingerprint(token), { pedbeqId: r.ticket.sub, name: r.ticket.name, expires })
-  return { token: token, expires, banned: null, pcKey: null, limited: false }
+  remember(r.ticket.sub, r.ticket.name)
+  const reason = banReason(r.ticket.sub)
+  return { token: token, expires, banned: reason === null ? null : { reason }, pcKey: null, limited: false }
 }
 
 /** The session of an "Authorization: Bearer …" header, or null. */
@@ -86,7 +89,7 @@ The launcher then sends `Authorization: Bearer <token>`. If it gets a `401`, it 
 | Field | Meaning |
 |---|---|
 | `token`, `expires` | The token and its end, in Unix seconds |
-| `banned` | `null`, or `{ "reason": "…" }` if you banned this player. The launcher shows the reason |
+| `banned` | `null`, or `{ "reason": "…" }` if you [banned this player](08-accounts.md#banning-a-player). The launcher shows the reason |
 | `pcKey` | Optional, see below |
 | `limited` | `true` if the session gives access to a single game account |
 

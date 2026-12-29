@@ -1,6 +1,6 @@
 # 09 · Lancer le jeu
 
-[English](../09-launching-the-game.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../09-launching-the-game.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Quand le joueur clique sur **Jouer**, le launcher envoie `POST launch` avec le compte choisi. Ta réponse dit où se connecter et avec quels arguments démarrer.
 
@@ -23,7 +23,7 @@ Dans les deux cas, le client envoie à ton serveur de jeu un **jeton à usage un
 | Connecteur | Valeur |
 |---|---|
 | `{game.host}`, `{game.port}` | Adresse et port du serveur de jeu |
-| `{language}` | Langue du launcher |
+| `{language}` | La langue d'ouverture : celle du joueur si ton jeu l'a ([comment elle est choisie](10-releases.md#les-langues-du-jeu)) |
 | `{account.name}`, `{account.id}` | Compte de jeu |
 | `{ticket}` | Jeton de connexion à usage unique (10 minutes) |
 | `{folder}` | Dossier d'installation |

@@ -5,11 +5,13 @@
 **Focus on your game.**
 
 Un seul launcher pour jouer, discuter et retrouver tous tes serveurs.<br>
-Windows · Mac · Linux — français, anglais, espagnol, portugais, allemand, arabe
+Windows · Mac · Linux
 
-[English](README.md) · **Français**
+<img src="images/flags/fr.svg" width="20" height="14" alt=""> français · <img src="images/flags/en.svg" width="20" height="14" alt=""> anglais · <img src="images/flags/es.svg" width="20" height="14" alt=""> espagnol · <img src="images/flags/pt.svg" width="20" height="14" alt=""> portugais · <img src="images/flags/de.svg" width="20" height="14" alt=""> allemand · <img src="images/flags/ar.svg" width="20" height="14" alt=""> arabe
 
-[Télécharger le launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Site Pedbeq](https://pedbeq.com) · [Connecter mon jeu](docs/fr/02-demarrer.md) · [Sommaire](#sommaire)
+[<img src="images/flags/en.svg" width="20" height="14" alt=""> English](README.md) · <img src="images/flags/fr.svg" width="20" height="14" alt=""> **Français**
+
+[Télécharger le launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Site Pedbeq](https://pedbeq.com) · [Guide du joueur](docs/fr/guide-du-joueur.md) · [Connecter mon jeu](docs/fr/02-demarrer.md) · [Sommaire](#sommaire)
 
 <img src="images/launcher-game.webp" alt="La page d'un jeu dans le launcher Pedbeq" width="900">
 
@@ -17,6 +19,8 @@ Windows · Mac · Linux — français, anglais, espagnol, portugais, allemand, a
 
 Les joueurs ont un seul compte pour tous les serveurs. Les créateurs gardent leur serveur, leurs comptes de jeu et leur boutique : Pedbeq s'y connecte, il ne les remplace pas.
 
+> Tu débutes ? Le [guide du joueur](docs/fr/guide-du-joueur.md) explique comment installer le launcher et créer ton compte.
+>
 > Tu es créateur et tu veux que ton jeu soit dans le launcher ? Commence par [Par où commencer](docs/fr/02-demarrer.md).
 
 ## Ce que le launcher offre aux joueurs
@@ -73,7 +77,7 @@ Le code est demandé **à chaque fois** que le mot de passe sert : il n'y a pas 
 
 **Téléphone perdu ?** Tape un code de secours à la place des 6 chiffres. Chacun marche une fois. S'il ne t'en reste plus, contacte l'équipe du serveur.
 
-Ton compte Pedbeq a sa propre double authentification, séparée de celle des comptes de jeu (**Profil → Sécurité**). Son code est demandé quand tu te connectes au launcher.
+Ton compte Pedbeq a sa propre double authentification, séparée de celle des comptes de jeu (**Profil → Paramètres → Sécurité**). Son code est demandé quand tu te connectes au launcher.
 
 ### Des mises à jour légères et vérifiées
 
@@ -91,6 +95,12 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 
 ## Sommaire
 
+### Pour les joueurs
+
+| Page | Ce que tu y trouves |
+|---|---|
+| [Guide du joueur](docs/fr/guide-du-joueur.md) | Installation, compte Pedbeq, qualité graphique, vie privée, questions |
+
 ### 1. Comprendre et préparer
 
 | Page | Ce que tu y trouves |
@@ -106,15 +116,15 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 | [04 · Le petit Gateway d'exemple](docs/fr/04-creer-son-gateway.md) | Un serveur qui répond au launcher, sans aucun paquet à installer |
 | [05 · Relier le Gateway à Pedbeq](docs/fr/05-relier-au-hub.md) | La clé, le code de liaison et la connexion permanente |
 | [06 · Reconnaître les joueurs](docs/fr/06-joueurs-et-sessions.md) | Vérifier un ticket, ouvrir une session |
-| [07 · Remplir la page du jeu](docs/fr/07-contenu.md) | Fiche, images, actualités, documentation, aide |
-| [08 · Les comptes de jeu](docs/fr/08-comptes.md) | Créer, relier, lister les comptes et les personnages, double authentification |
+| [07 · Remplir la page du jeu](docs/fr/07-contenu.md) | Fiche, images, actualités, partage sur Discord, documentation, aide |
+| [08 · Les comptes de jeu](docs/fr/08-comptes.md) | Créer, relier, lister les comptes, mot de passe, suppression, bannissement, double authentification |
 
 ### 3. Lancer et distribuer le jeu
 
 | Page | Ce que tu y trouves |
 |---|---|
 | [09 · Lancer le jeu](docs/fr/09-lancer-le-jeu.md) | Arguments, ticket de connexion, Zaap |
-| [10 · Publier une version](docs/fr/10-releases.md) | Fiche de lancement, `.beq-ignore`, découpage, signature |
+| [10 · Publier une version](docs/fr/10-releases.md) | Fiche de lancement, langues du jeu, `.beq-ignore`, découpage, signature |
 | [11 · Faire un client web](docs/fr/11-client-web.md) | Un jeu en page web : connexion TCP, fichiers, onglets |
 | [12 · Convertir son contenu](docs/fr/12-convertir-le-contenu.md) | D2P, SWF, SWL, polices et vidéos vers des formats web |
 
@@ -131,6 +141,6 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 
 | Page | Ce que tu y trouves |
 |---|---|
-| [17 · Sécurité](docs/fr/17-securite.md) | Ce qui doit rester secret et ce qu'il faut limiter |
+| [17 · Sécurité](docs/fr/17-securite.md) | Ce qui doit rester secret, ce qu'il faut limiter, données des joueurs, sauvegardes |
 | [18 · Dépannage et questions](docs/fr/18-depannage.md) | Les erreurs courantes et leur cause |
 | [19 · Référence de l'API](docs/fr/19-reference-api.md) | Toutes les routes et tous les messages |

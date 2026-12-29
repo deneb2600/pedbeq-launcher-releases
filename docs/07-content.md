@@ -1,6 +1,6 @@
 # 07 · Filling the game page
 
-**English** · [Français](fr/07-contenu.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/07-contenu.md)
 
 Everything on your game's page comes from your Gateway: change a text, and the launcher shows it.
 
@@ -118,6 +118,49 @@ For the directory, the Hub receives `iconUrl` and `coverUrl` in [`profile`](05-l
 
 If `commentsEnabled` or `reactionsEnabled` is `true`, also add the `news/{id}/social`, `reaction` and `comments` routes ([reference](19-api-reference.md#public-content)).
 
+## Sharing on Discord
+
+A small command posts a news item or a patch note in a channel of your Discord. No bot is needed: in the channel's settings, open **Integrations → Webhooks**, create one and copy its address.
+
+```js
+// file: discord.mjs — node discord.mjs news 1 | node discord.mjs patch 1
+import { card, news, notes } from "./content.mjs"
+import { ADDRESS, readJson, writeJson } from "./settings.mjs"
+
+const WEBHOOK = process.env.DISCORD_WEBHOOK // a secret: never in the code
+const [kind, id] = process.argv.slice(2)
+const list = { news: news(new URLSearchParams("limit=200")), patch: notes }[kind] ?? []
+const post = list.find((p) => p.id === Number(id))
+if (!WEBHOOK || !post) throw new Error("DISCORD_WEBHOOK is missing, or this post does not exist")
+
+const message = {
+  embeds: [{
+    title: post.title.slice(0, 256),
+    description: (post.summary || post.body).slice(0, 4000),
+    url: `https://pedbeq.com/g/${card.slug}/${kind === "news" ? "n" : "p"}/${post.id}`, // opens the post in the launcher
+    color: parseInt(card.themeColor.slice(1), 16),
+    timestamp: new Date(post.publishedAt * 1000).toISOString(),
+    ...(post.imageSha256 && { image: { url: `${ADDRESS}/gateway/v1/assets/${post.imageSha256}` } }),
+  }],
+  allowed_mentions: { parse: [] }, // an "@everyone" in the text pings nobody
+}
+const send = (method, address) =>
+  fetch(address, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(message) })
+
+const sent = readJson("discord.json", {}) // "news-1" → the message's number
+const key = `${kind}-${post.id}`
+let answer = sent[key] && (await send("PATCH", `${WEBHOOK}/messages/${sent[key]}`))
+if (!answer || answer.status === 404) answer = await send("POST", WEBHOOK + "?wait=true") // new, or deleted on Discord
+if (!answer.ok) throw new Error("Discord answered " + answer.status)
+writeJson("discord.json", { ...sent, [key]: (await answer.json()).id })
+console.log("Shared: " + post.title)
+```
+
+- Run again for the same post, it **corrects** the message instead of posting a second one.
+- Whoever has the webhook's address can write in your channel. If it leaks, delete it in Discord and create another.
+- One channel per language? One webhook each, and the text in its language.
+- Answer `429`: you are sending too fast. Wait for the time given in `retry-after`.
+
 ## Documentation and help
 
 - A **space** is a complete documentation. `spaces` gives the list, `docs?space=guide` its menu, `docs/{slug}` one page.
@@ -131,6 +174,8 @@ Recognised link types: `discord`, `website`, `support`, `doc`, `facebook`, `x`, 
 ## Languages
 
 The launcher adds `?lang=en` (or `fr`, `es`…) to its requests. Answer in that language if you have the translation, otherwise in your main language: a page in another language is better than an empty page.
+
+This is about your game's page. For the language **inside** the game, see [the launch sheet](10-releases.md#the-games-languages).
 
 ---
 

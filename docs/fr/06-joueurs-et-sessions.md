@@ -1,6 +1,6 @@
 # 06 · Reconnaître les joueurs
 
-[English](../06-players-and-sessions.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../06-players-and-sessions.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Le joueur n'a pas de mot de passe à donner à ton Gateway. Le launcher apporte un **ticket** signé par le Hub ; tu le vérifies et tu ouvres une session.
 
@@ -28,6 +28,7 @@ Il les faut **toutes**. En oublier une ouvre une porte.
 ```js
 // fichier : sessions.mjs
 import crypto from "node:crypto"
+import { raisonDuBan, retenir } from "./bans.mjs"
 import { liaison } from "./reglages.mjs"
 
 const EN_TETE = Buffer.from('{"alg":"ES256","typ":"JWT"}').toString("base64url")
@@ -68,7 +69,9 @@ export function ouvrirSession(ticket) {
   const jeton = crypto.randomBytes(32).toString("base64url")
   const expires = maintenant() + DUREE
   sessions.set(empreinte(jeton), { pedbeqId: r.ticket.sub, nom: r.ticket.name, expires })
-  return { token: jeton, expires, banned: null, pcKey: null, limited: false }
+  retenir(r.ticket.sub, r.ticket.name)
+  const raison = raisonDuBan(r.ticket.sub)
+  return { token: jeton, expires, banned: raison === null ? null : { reason: raison }, pcKey: null, limited: false }
 }
 
 /** La session d'un en-tête « Authorization: Bearer … », ou null. */
@@ -86,7 +89,7 @@ Le launcher envoie ensuite `Authorization: Bearer <token>`. S'il reçoit un `401
 | Champ | Sens |
 |---|---|
 | `token`, `expires` | Le jeton et sa fin, en secondes Unix |
-| `banned` | `null`, ou `{ "reason": "…" }` si tu as banni ce joueur. Le launcher montre la raison |
+| `banned` | `null`, ou `{ "reason": "…" }` si tu as [banni ce joueur](08-comptes.md#bannir-un-joueur). Le launcher montre la raison |
 | `pcKey` | Facultatif, voir ci-dessous |
 | `limited` | `true` si la session ne donne accès qu'à un seul compte de jeu |
 

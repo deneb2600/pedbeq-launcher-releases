@@ -1,6 +1,6 @@
 # 13 · La boutique
 
-[English](../13-shop.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../13-shop.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 La boutique est à toi : l'argent arrive directement sur ton compte PayPal ou Stripe. Pedbeq ne le reçoit et ne le garde jamais.
 

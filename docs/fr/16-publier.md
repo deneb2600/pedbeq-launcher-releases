@@ -1,6 +1,6 @@
 # 16 · Entrer dans l'annuaire
 
-[English](../16-publishing.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../16-publishing.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Tant que tu n'as rien demandé, ton jeu est un brouillon : il marche, mais « Découvrir » ne le montre pas.
 

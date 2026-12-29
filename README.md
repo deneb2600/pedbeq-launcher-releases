@@ -5,11 +5,13 @@
 **Focus on your game.**
 
 One launcher to play, chat and find all your servers.<br>
-Windows · Mac · Linux — English, French, Spanish, Portuguese, German, Arabic
+Windows · Mac · Linux
 
-**English** · [Français](README.fr.md)
+<img src="images/flags/en.svg" width="20" height="14" alt=""> English · <img src="images/flags/fr.svg" width="20" height="14" alt=""> French · <img src="images/flags/es.svg" width="20" height="14" alt=""> Spanish · <img src="images/flags/pt.svg" width="20" height="14" alt=""> Portuguese · <img src="images/flags/de.svg" width="20" height="14" alt=""> German · <img src="images/flags/ar.svg" width="20" height="14" alt=""> Arabic
 
-[Download the launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Pedbeq website](https://pedbeq.com) · [Connect my game](docs/02-getting-started.md) · [Table of contents](#table-of-contents)
+<img src="images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="images/flags/fr.svg" width="20" height="14" alt=""> Français](README.fr.md)
+
+[Download the launcher](https://github.com/deneb2600/pedbeq-launcher-releases/releases/latest) · [Pedbeq website](https://pedbeq.com) · [Player guide](docs/player-guide.md) · [Connect my game](docs/02-getting-started.md) · [Table of contents](#table-of-contents)
 
 <img src="images/launcher-game.webp" alt="A game page in the Pedbeq launcher" width="900">
 
@@ -17,6 +19,8 @@ Windows · Mac · Linux — English, French, Spanish, Portuguese, German, Arabic
 
 Players have a single account for every server. Creators keep their own server, game accounts and shop: Pedbeq connects to them, it does not replace them.
 
+> New here? The [player guide](docs/player-guide.md) explains how to install the launcher and create your account.
+>
 > Are you a creator who wants your game in the launcher? Start with [Getting started](docs/02-getting-started.md).
 
 ## What the launcher gives players
@@ -73,7 +77,7 @@ The code is asked for **every time** the password is used: there is no waiting p
 
 **Lost your phone?** Type a recovery code instead of the 6 digits. Each one works once. With no code left, contact the server's team.
 
-Your Pedbeq account has its own two-step verification, separate from the game accounts (**Profile → Security**). Its code is asked for when you sign in to the launcher.
+Your Pedbeq account has its own two-step verification, separate from the game accounts (**Profile → Settings → Security**). Its code is asked for when you sign in to the launcher.
 
 ### Light, verified updates
 
@@ -91,6 +95,12 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 
 ## Table of contents
 
+### For players
+
+| Page | What you will find |
+|---|---|
+| [Player guide](docs/player-guide.md) | Installation, Pedbeq account, graphics quality, privacy, questions |
+
 ### 1. Understand and prepare
 
 | Page | What you will find |
@@ -106,15 +116,15 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 | [04 · The small example Gateway](docs/04-build-your-gateway.md) | A server that answers the launcher, with no package to install |
 | [05 · Linking the Gateway to Pedbeq](docs/05-link-to-pedbeq.md) | The key, the pairing code and the permanent connection |
 | [06 · Recognising players](docs/06-players-and-sessions.md) | Checking a ticket, opening a session |
-| [07 · Filling the game page](docs/07-content.md) | Card, images, news, documentation, help |
-| [08 · Game accounts](docs/08-accounts.md) | Creating, linking and listing accounts and characters, two-step verification |
+| [07 · Filling the game page](docs/07-content.md) | Card, images, news, sharing on Discord, documentation, help |
+| [08 · Game accounts](docs/08-accounts.md) | Creating, linking and listing accounts, password, deletion, bans, two-step verification |
 
 ### 3. Launch and distribute the game
 
 | Page | What you will find |
 |---|---|
 | [09 · Launching the game](docs/09-launching-the-game.md) | Arguments, login ticket, Zaap |
-| [10 · Publishing a version](docs/10-releases.md) | Launch sheet, `.beq-ignore`, splitting, signature |
+| [10 · Publishing a version](docs/10-releases.md) | Launch sheet, game languages, `.beq-ignore`, splitting, signature |
 | [11 · Making a web client](docs/11-web-client.md) | A game as a web page: TCP connection, files, tabs |
 | [12 · Converting your content](docs/12-converting-content.md) | D2P, SWF, SWL, fonts and videos to web formats |
 
@@ -131,6 +141,6 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 
 | Page | What you will find |
 |---|---|
-| [17 · Security](docs/17-security.md) | What must stay secret and what to limit |
+| [17 · Security](docs/17-security.md) | What must stay secret, what to limit, players' data, backups |
 | [18 · Troubleshooting and questions](docs/18-troubleshooting.md) | Common errors and their cause |
 | [19 · API reference](docs/19-api-reference.md) | Every route and every message |

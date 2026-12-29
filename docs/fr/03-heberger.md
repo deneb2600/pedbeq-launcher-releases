@@ -1,6 +1,6 @@
 # 03 · Mettre son Gateway en ligne
 
-[English](../03-hosting.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../03-hosting.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Le launcher doit pouvoir joindre ton Gateway par une adresse publique en HTTPS. Le plus simple : ton programme écoute en HTTP sur la machine, et un proxy s'occupe du certificat.
 

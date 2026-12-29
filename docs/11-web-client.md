@@ -1,6 +1,6 @@
 # 11 · Making a web client
 
-**English** · [Français](fr/11-client-web.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/11-client-web.md)
 
 A web client is a game written in HTML, JavaScript and WebGL. The launcher opens it itself in a tab, so a single client is enough for Windows, Mac and Linux.
 
@@ -125,7 +125,7 @@ Functions of `pedbeqHost.fs`: `read`, `exists`, `isDirectory`, `list`, `write(pa
 
 | Item | Role |
 |---|---|
-| `launch` | The launch values: `game.host`, `game.port`, `language`, `account.name`, `account.id`, `ticket`, `zaap.port`… Always text |
+| `launch` | The launch values: `game.host`, `game.port`, `language`, `account.name`, `account.id`, `ticket`, `zaap.port`, `graphics.quality`… Always text |
 | `args` | The arguments, as for a program: useful for a Dofus client ported to the web |
 | `loading(percent?)` | The launcher's loading screen, up to 100. Without a number: loading with no percentage |
 | `notify()` | A dot on the tab, for example "your turn" |
@@ -134,6 +134,8 @@ Functions of `pedbeqHost.fs`: `read`, `exists`, `isDirectory`, `list`, `write(pa
 | `hash("md5" \| "sha1" \| "sha256", bytes)` | Immediate hash |
 | `decodeImage(bytes)` | `{ width, height, rgba }`, or `null` |
 | `runtime` | System, architecture and browser version |
+
+`graphics.quality` is the player's choice in the launcher: `low`, `medium`, `high`, or empty if they have not chosen. Use it to set your effects at the first start. If the player then changes a setting in your game, keep theirs until the launcher's value changes.
 
 If you never call `loading`, the game is shown as soon as the page is loaded. If you start calling it, go all the way to 100, **even after an error**, so that the player sees the message.
 

@@ -1,6 +1,6 @@
 # 08 · Les comptes de jeu
 
-[English](../08-accounts.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../08-accounts.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Un joueur Pedbeq peut avoir plusieurs comptes sur ton serveur. Ton Gateway garde le lien « ce joueur Pedbeq possède ces comptes de jeu » ; ton serveur de jeu garde les comptes eux-mêmes.
 
@@ -72,6 +72,29 @@ export function relier(pedbeqId, { login, password, code }) {
   return visible(c)
 }
 
+/** Un nouveau mot de passe : l'ancien, puis le code. */
+export function changerMotDePasse(pedbeqId, { accountId, currentPassword, newPassword, code }) {
+  const c = possede(pedbeqId, accountId)
+  if (!c) return PAS_A_TOI
+  if (typeof newPassword !== "string" || newPassword.length < 8) return { erreur: "invalid-password" }
+  const non = refus(c, currentPassword, code)
+  if (non) return non
+  c.secret = hacher(newPassword)
+  return { ok: true }
+}
+
+/** Effacé pour de bon : le mot de passe et le code sont redemandés. */
+export function supprimer(pedbeqId, { accountId, password, code }) {
+  const c = possede(pedbeqId, accountId)
+  if (!c) return PAS_A_TOI
+  if (c.playing) return { erreur: "account-in-game" }
+  const non = refus(c, password, code)
+  if (non) return non
+  comptes.delete(accountId)
+  double.desactiver(accountId)
+  return { ok: true }
+}
+
 export const etatDoubleAuth = (pedbeqId, accountId) => (possede(pedbeqId, accountId) ? double.etat(accountId) : PAS_A_TOI)
 
 export function doubleAuth(pedbeqId, action, { accountId, password, code }) {
@@ -91,6 +114,78 @@ export function personnages(pedbeqId, accountId) {
 ## La règle à ne jamais oublier
 
 Une session dit **qui** est le joueur, pas ce qu'il possède. Chaque route qui reçoit un `accountId` doit vérifier qu'il est à lui. Sans ça, il suffit de changer un numéro pour jouer avec le compte d'un autre.
+
+## Changer le mot de passe, supprimer le compte
+
+Le launcher a les deux écrans, dans les paramètres du compte. Ton Gateway répond à `POST accounts/password` et `POST accounts/delete` avec les deux fonctions ci-dessus.
+
+| Point | Pourquoi |
+|---|---|
+| Demande le mot de passe actuel, même avec une session ouverte | Quelqu'un qui passe devant le PC ne doit pas pouvoir prendre ou supprimer le compte |
+| Demande ensuite le code de double authentification | Sinon elle ne protège rien |
+| Compte aussi les mauvais mots de passe ici | Ces routes permettraient de deviner sans limite |
+| Refuse de supprimer un compte en jeu (`account-in-game`) | Le serveur de jeu le réécrirait à la sauvegarde suivante |
+| Tu peux refuser un compte qui a encore des personnages (`account-has-characters`) | Le joueur les supprime d'abord en jeu : moins d'accidents |
+
+Deux autres cas :
+
+- **Retirer n'est pas supprimer.** `POST accounts/unlink` coupe seulement le lien avec le joueur Pedbeq. Le compte reste dans le jeu et peut être ajouté de nouveau avec son mot de passe.
+- **Mot de passe oublié.** Cette route demande l'ancien. Donne à ton équipe un moyen d'en mettre un nouveau, une fois sûre de la personne.
+
+## Bannir un joueur
+
+Un bannissement vise le **joueur Pedbeq** sur ton jeu. Il voit encore ta page, avec la raison, mais ne peut plus créer un compte, en ajouter un ni jouer. Ses autres jeux ne sont pas touchés.
+
+```js
+// fichier : bans.mjs
+import { ecrire, lire } from "./reglages.mjs"
+
+const maintenant = () => Math.floor(Date.now() / 1000)
+const bans = () => lire("bans.json", {}) // pedbeqId → { raison, le }
+
+/** La raison, ou null quand ce joueur est le bienvenu. */
+export const raisonDuBan = (pedbeqId) => bans()[pedbeqId]?.raison ?? null
+
+export const bannir = (pedbeqId, raison) => ecrire("bans.json", { ...bans(), [pedbeqId]: { raison, le: maintenant() } })
+export function lever(pedbeqId) {
+  const { [pedbeqId]: retire, ...autres } = bans()
+  ecrire("bans.json", autres)
+}
+
+/** Qui est venu, et quand : sans cette liste, tu ne saurais pas quel identifiant bannir. */
+export const joueurs = () => lire("joueurs.json", {})
+export const retenir = (pedbeqId, nom) => ecrire("joueurs.json", { ...joueurs(), [pedbeqId]: { nom, vuLe: maintenant() } })
+```
+
+```js
+// fichier : bannir.mjs
+import { bannir, joueurs, lever } from "./bans.mjs"
+
+const [qui, raison] = process.argv.slice(2)
+if (!qui) console.table(joueurs())
+else if (!joueurs()[qui]) console.error("Joueur inconnu : " + qui)
+else if (raison === "--lever") lever(qui)
+else bannir(qui, raison ?? "")
+```
+
+```sh
+node bannir.mjs                            # qui est venu, avec les identifiants
+node bannir.mjs usr_abc "Vente de comptes" # bannir
+node bannir.mjs usr_abc --lever            # lever le bannissement
+```
+
+L'effet est immédiat, sans redémarrer le Gateway. Deux réponses portent le bannissement :
+
+- `POST session` donne `"banned": { "reason": "…" }` : le launcher montre la raison et grise le bouton ;
+- `accounts/create`, `accounts/link` et `launch` répondent `403` avec `banned-by-creator` et la raison dans `message`.
+
+**Ce que ce bannissement ne fait pas :**
+
+- Il ne ferme pas un jeu déjà ouvert. Déconnecte aussi le joueur de ton serveur de jeu.
+- Il n'empêche pas de revenir avec un autre compte Pedbeq. Dans un cas grave, bannis aussi ses **comptes de jeu** dans ton émulateur.
+- Il ne vaut que pour ton jeu. Pour signaler quelqu'un à Pedbeq, utilise **Signaler** dans le launcher.
+
+Écris une raison que le joueur peut comprendre : il va la lire. Et garde une note de qui a banni, quand et pourquoi.
 
 ## La double authentification
 

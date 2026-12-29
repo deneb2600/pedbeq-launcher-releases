@@ -1,6 +1,6 @@
 # 05 · Linking the Gateway to Pedbeq
 
-**English** · [Français](fr/05-relier-au-hub.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/05-relier-au-hub.md)
 
 Pairing is done only once. It gives the Gateway its identity and creates your game as a **draft**: only you can see it, in "My servers".
 

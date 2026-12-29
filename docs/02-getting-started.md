@@ -1,6 +1,6 @@
 # 02 · Getting started
 
-**English** · [Français](fr/02-demarrer.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/02-demarrer.md)
 
 ## What you need
 

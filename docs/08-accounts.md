@@ -1,6 +1,6 @@
 # 08 · Game accounts
 
-**English** · [Français](fr/08-comptes.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/08-comptes.md)
 
 A Pedbeq player can have several accounts on your server. Your Gateway keeps the link "this Pedbeq player owns these game accounts"; your game server keeps the accounts themselves.
 
@@ -72,6 +72,29 @@ export function linkAccount(pedbeqId, { login, password, code }) {
   return publicView(c)
 }
 
+/** A new password: the current one, then the code. */
+export function changePassword(pedbeqId, { accountId, currentPassword, newPassword, code }) {
+  const c = owned(pedbeqId, accountId)
+  if (!c) return NOT_YOURS
+  if (typeof newPassword !== "string" || newPassword.length < 8) return { refused: "invalid-password" }
+  const no = refusal(c, currentPassword, code)
+  if (no) return no
+  c.secret = hashPassword(newPassword)
+  return { ok: true }
+}
+
+/** Gone for good: the password and the code are asked again. */
+export function deleteAccount(pedbeqId, { accountId, password, code }) {
+  const c = owned(pedbeqId, accountId)
+  if (!c) return NOT_YOURS
+  if (c.playing) return { refused: "account-in-game" }
+  const no = refusal(c, password, code)
+  if (no) return no
+  accounts.delete(accountId)
+  twoStep.disable(accountId)
+  return { ok: true }
+}
+
 export const twoStepState = (pedbeqId, accountId) => (owned(pedbeqId, accountId) ? twoStep.state(accountId) : NOT_YOURS)
 
 export function twoStepAction(pedbeqId, action, { accountId, password, code }) {
@@ -91,6 +114,78 @@ export function characters(pedbeqId, accountId) {
 ## The rule you must never forget
 
 A session says **who** the player is, not what they own. Every route that receives an `accountId` must check that it belongs to them. Without that, changing a number is enough to play with someone else's account.
+
+## Changing the password, deleting the account
+
+The launcher has both screens, in the account's settings. Your Gateway answers `POST accounts/password` and `POST accounts/delete` with the two functions above.
+
+| Point | Why |
+|---|---|
+| Ask for the current password, even with an open session | Someone passing by the PC must not be able to take or delete the account |
+| Then ask for the two-step code | Otherwise it protects nothing |
+| Count the wrong passwords here too | These routes would let people guess without a limit |
+| Refuse to delete an account that is in game (`account-in-game`) | The game server would write it back at the next save |
+| You may refuse an account that still has characters (`account-has-characters`) | The player deletes them in game first: fewer accidents |
+
+Two other cases:
+
+- **Removing is not deleting.** `POST accounts/unlink` only cuts the link with the Pedbeq player. The account stays in the game and can be added again with its password.
+- **Forgotten password.** This route asks for the current one. Give your team a way to set a new one, once they are sure who is asking.
+
+## Banning a player
+
+A ban concerns the **Pedbeq player** on your game. They can still see your page, with the reason, but can no longer create an account, add one or play. Their other games are not affected.
+
+```js
+// file: bans.mjs
+import { readJson, writeJson } from "./settings.mjs"
+
+const now = () => Math.floor(Date.now() / 1000)
+const bans = () => readJson("bans.json", {}) // pedbeqId → { reason, at }
+
+/** The reason, or null when this player is welcome. */
+export const banReason = (pedbeqId) => bans()[pedbeqId]?.reason ?? null
+
+export const ban = (pedbeqId, reason) => writeJson("bans.json", { ...bans(), [pedbeqId]: { reason, at: now() } })
+export function lift(pedbeqId) {
+  const { [pedbeqId]: gone, ...others } = bans()
+  writeJson("bans.json", others)
+}
+
+/** Who came, and when: without this list, you would not know which identifier to ban. */
+export const players = () => readJson("players.json", {})
+export const remember = (pedbeqId, name) => writeJson("players.json", { ...players(), [pedbeqId]: { name, lastSeen: now() } })
+```
+
+```js
+// file: ban.mjs
+import { ban, lift, players } from "./bans.mjs"
+
+const [who, reason] = process.argv.slice(2)
+if (!who) console.table(players())
+else if (!players()[who]) console.error("Unknown player: " + who)
+else if (reason === "--lift") lift(who)
+else ban(who, reason ?? "")
+```
+
+```sh
+node ban.mjs                            # who came, with their identifiers
+node ban.mjs usr_abc "Selling accounts" # ban
+node ban.mjs usr_abc --lift             # lift the ban
+```
+
+It works immediately, without restarting the Gateway. Two answers carry the ban:
+
+- `POST session` gives `"banned": { "reason": "…" }`: the launcher shows the reason and greys out the button;
+- `accounts/create`, `accounts/link` and `launch` answer `403` with `banned-by-creator` and the reason in `message`.
+
+**What this ban does not do:**
+
+- It does not close a game already open. Also disconnect the player from your game server.
+- It does not stop them from coming back with another Pedbeq account. For a serious case, also ban their **game accounts** in your emulator.
+- It covers your game only. To report someone to Pedbeq, use **Report** in the launcher.
+
+Write a reason the player can understand: they will read it. And keep a note of who banned, when and why.
 
 ## Two-step verification
 
@@ -225,7 +320,7 @@ export function disable(accountId) {
 | Exchange a game token for an account | Yes | [Launch](09-launching-the-game.md) |
 | List characters | Recommended | Accounts tab, leaderboards |
 | Give an item, add currency | For the shop and the votes | [13](13-shop.md), [14](14-votes-and-leaderboards.md) |
-| Ban, disconnect, send a message | Recommended | Your administration |
+| Ban a game account, disconnect, send a message | Recommended | Your administration |
 
 ## Two pieces of advice
 

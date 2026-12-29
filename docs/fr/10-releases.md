@@ -1,6 +1,6 @@
 # 10 · Publier une version
 
-[English](../10-releases.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../10-releases.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Une release est une version de ton jeu. Le launcher compare la liste des fichiers avec ce que le joueur a déjà, puis télécharge seulement ce qui manque.
 
@@ -23,8 +23,39 @@ Une release est une version de ton jeu. Le launcher compare la liste des fichier
 | `kind: "native"` | Un programme : `program` est son chemin |
 | `kind: "web"` | Une page ouverte par le launcher : `entry` est la page, `content` le dossier qu'elle peut lire |
 | `files` | Facultatif, à côté de `version` : `["dist", "content"]` publie seulement ces dossiers, et cette fiche |
+| `languages`, `defaultLanguage` | Facultatif, à côté de `version` : [les langues du jeu](#les-langues-du-jeu) |
 
 Un système absent ne peut pas lancer le jeu. Tous les chemins sont relatifs et restent dans le dossier.
+
+### Les langues du jeu
+
+Le launcher existe en six langues : `fr`, `en`, `es`, `pt`, `de` et `ar`. Ton jeu en a peut-être moins. Dis lesquelles il a, sinon un joueur pourrait voir des textes vides :
+
+```json
+{
+  "version": 1,
+  "languages": ["fr", "en", "de"],
+  "defaultLanguage": "fr",
+  "platforms": { "windows": { "kind": "native", "program": "MonJeu.exe" } }
+}
+```
+
+Le launcher prend la première langue qui est dans ta liste :
+
+1. celle du joueur ;
+2. ta `defaultLanguage` ;
+3. l'anglais ;
+4. la première de la liste.
+
+| Le launcher du joueur est en | Avec la fiche ci-dessus, le jeu s'ouvre en |
+|---|---|
+| Allemand | Allemand |
+| Arabe | Français, ta langue par défaut |
+
+- **Sans `languages`**, le launcher suppose `fr`, `en` et `es`. S'il manque l'une d'elles à ton jeu, écris la liste.
+- **Ton jeu doit lire la langue reçue** : `{language}` dans les [arguments](09-lancer-le-jeu.md#les-arguments), ou `launch.language` dans un [client web](11-client-web.md). Le launcher ne traduit rien.
+- **`defaultLanguage` demande le launcher 1.41.0 ou plus récent.** Elle doit aussi être dans `languages`.
+- **L'arabe se lit de droite à gauche.** Ajoute `ar` seulement si ton interface et ta police savent l'afficher.
 
 ### Laisser des fichiers de côté
 

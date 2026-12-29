@@ -1,6 +1,6 @@
 # 12 · Converting your content
 
-**English** · [Français](fr/12-convertir-le-contenu.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/12-convertir-le-contenu.md)
 
 Browsers no longer read Flash. To make a [web client](11-web-client.md), the original client's archives and images must move to current formats. The conversion is done **once, on your PC**; players only receive the result.
 

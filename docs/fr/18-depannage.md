@@ -1,6 +1,8 @@
 # 18 · Dépannage et questions
 
-[English](../18-troubleshooting.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../18-troubleshooting.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
+
+> Cette page est pour les créateurs. Joueurs : voir le [guide du joueur](guide-du-joueur.md#questions-et-problèmes).
 
 ## Mon jeu est « hors ligne »
 
@@ -25,6 +27,7 @@
 | `launch-sheet-invalid` | JSON faux ou chemin hors du dossier | Vérifie virgules et chemins |
 | `launch-program-missing` | Le programme n'est pas dans la version | Regarde `.beq-ignore` |
 | `platform-unsupported` | Système absent de la fiche | Ajoute-le, ou c'est voulu |
+| Le jeu s'ouvre dans la mauvaise langue, ou sans textes | `languages` absent de la fiche | [Les langues du jeu](10-releases.md#les-langues-du-jeu) |
 | Téléchargement qui recommence à zéro | `Range` mal géré | Réponds `206` avec `Content-Range` |
 | Page de vérification au lieu du JSON | Cloudflare | Désactive-la sur `/gateway/` |
 

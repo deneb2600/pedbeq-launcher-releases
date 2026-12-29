@@ -1,6 +1,6 @@
 # 10 · Publishing a version
 
-**English** · [Français](fr/10-releases.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/10-releases.md)
 
 A release is a version of your game. The launcher compares the list of files with what the player already has, then downloads only what is missing.
 
@@ -23,8 +23,39 @@ At the root of the game folder, create `pedbeq-launch.json`. It says what to sta
 | `kind: "native"` | A program: `program` is its path |
 | `kind: "web"` | A page opened by the launcher: `entry` is the page, `content` the folder it may read |
 | `files` | Optional, next to `version`: `["dist", "content"]` publishes only these folders, plus this sheet |
+| `languages`, `defaultLanguage` | Optional, next to `version`: [the game's languages](#the-games-languages) |
 
 A system that is not listed cannot launch the game. All paths are relative and stay inside the folder.
+
+### The game's languages
+
+The launcher exists in six languages: `fr`, `en`, `es`, `pt`, `de` and `ar`. Your game may have fewer. Say which ones it has, otherwise a player could see empty texts:
+
+```json
+{
+  "version": 1,
+  "languages": ["en", "fr", "de"],
+  "defaultLanguage": "en",
+  "platforms": { "windows": { "kind": "native", "program": "MyGame.exe" } }
+}
+```
+
+The launcher takes the first language that is in your list:
+
+1. the player's;
+2. your `defaultLanguage`;
+3. English;
+4. the first one in the list.
+
+| The player's launcher is in | With the sheet above, the game opens in |
+|---|---|
+| German | German |
+| Arabic | English, your default language |
+
+- **Without `languages`**, the launcher assumes `fr`, `en` and `es`. If your game lacks one of them, write the list.
+- **Your game must read the language it is given**: `{language}` in the [arguments](09-launching-the-game.md#the-arguments), or `launch.language` in a [web client](11-web-client.md). The launcher does not translate anything.
+- **`defaultLanguage` needs launcher 1.41.0 or newer.** It must also be in `languages`.
+- **Arabic is read from right to left.** Add `ar` only if your interface and your font can show it.
 
 ### Leaving files out
 

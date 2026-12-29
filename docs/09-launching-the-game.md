@@ -1,6 +1,6 @@
 # 09 · Launching the game
 
-**English** · [Français](fr/09-lancer-le-jeu.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/09-lancer-le-jeu.md)
 
 When the player clicks **Play**, the launcher sends `POST launch` with the chosen account. Your answer says where to connect and which arguments to start with.
 
@@ -23,7 +23,7 @@ Write them once per system. The words between braces are replaced by the launche
 | Placeholder | Value |
 |---|---|
 | `{game.host}`, `{game.port}` | Game server address and port |
-| `{language}` | Launcher language |
+| `{language}` | The language to open in: the player's if your game has it ([how it is chosen](10-releases.md#the-games-languages)) |
 | `{account.name}`, `{account.id}` | Game account |
 | `{ticket}` | Single-use login token (10 minutes) |
 | `{folder}` | Installation folder |

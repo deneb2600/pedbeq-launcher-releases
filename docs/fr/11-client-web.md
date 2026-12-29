@@ -1,6 +1,6 @@
 # 11 · Faire un client web
 
-[English](../11-web-client.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../11-web-client.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Un client web est un jeu écrit en HTML, JavaScript et WebGL. Le launcher l'ouvre lui-même dans un onglet : un seul client suffit alors pour Windows, Mac et Linux.
 
@@ -125,7 +125,7 @@ Fonctions de `pont.fs` : `read`, `exists`, `isDirectory`, `list`, `write(chemin,
 
 | Élément | Rôle |
 |---|---|
-| `launch` | Les valeurs du lancement : `game.host`, `game.port`, `language`, `account.name`, `account.id`, `ticket`, `zaap.port`… Toujours du texte |
+| `launch` | Les valeurs du lancement : `game.host`, `game.port`, `language`, `account.name`, `account.id`, `ticket`, `zaap.port`, `graphics.quality`… Toujours du texte |
 | `args` | Les arguments, comme pour un programme : utile à un client Dofus porté sur le web |
 | `loading(pourcent?)` | L'écran de chargement du launcher, jusqu'à 100. Sans nombre : chargement sans pourcentage |
 | `notify()` | Un point sur l'onglet, par exemple « à ton tour » |
@@ -134,6 +134,8 @@ Fonctions de `pont.fs` : `read`, `exists`, `isDirectory`, `list`, `write(chemin,
 | `hash("md5" \| "sha1" \| "sha256", octets)` | Empreinte immédiate |
 | `decodeImage(octets)` | `{ width, height, rgba }`, ou `null` |
 | `runtime` | Système, architecture et version du navigateur |
+
+`graphics.quality` est le choix du joueur dans le launcher : `low`, `medium`, `high`, ou vide s'il n'a pas choisi. Sers-t'en pour régler tes effets au premier lancement. Si le joueur change ensuite un réglage dans ton jeu, garde le sien tant que la valeur du launcher ne change pas.
 
 Si tu n'appelles jamais `loading`, le jeu s'affiche dès que la page est chargée. Si tu commences à l'appeler, va jusqu'à 100, **même en cas d'erreur**, pour que le joueur voie le message.
 

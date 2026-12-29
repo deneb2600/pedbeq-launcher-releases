@@ -1,6 +1,6 @@
 # 19 · Référence de l'API
 
-[English](../19-api-reference.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../19-api-reference.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Version du protocole : **1**. Tout est en JSON `camelCase`. Les champs vides peuvent être absents.
 
@@ -119,7 +119,7 @@ Les routes suivantes demandent `Authorization: Bearer <token>`.
 | `banned-by-creator`, avec ta raison dans `message` | 403 |
 | `already-linked`, `totp-already-on`, `totp-not-started` | 409 |
 | `too-many-attempts` | 429 |
-| `bad-request` + `invalid-login`, `invalid-password`, `invalid-nickname`, `login-taken`, `nickname-taken`, `wrong-credentials`, `too-many-accounts` | 400 |
+| `bad-request` + `invalid-login`, `invalid-password`, `invalid-nickname`, `login-taken`, `nickname-taken`, `wrong-credentials`, `too-many-accounts`, `account-in-game`, `account-has-characters` | 400 |
 
 ## Lancement
 

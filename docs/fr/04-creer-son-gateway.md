@@ -1,6 +1,6 @@
 # 04 · Le petit Gateway d'exemple
 
-[English](../04-build-your-gateway.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../04-build-your-gateway.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Un Gateway est un serveur web qui répond en JSON. Celui-ci tient en quelques petits fichiers, sans paquet à installer. Il sert à comprendre et à tester ; [ce qui lui manque](#ce-qui-manque-pour-la-production) est listé en bas.
 
@@ -17,8 +17,11 @@ Crée un dossier, puis copie chaque bloc dans le fichier indiqué sur sa premiè
 | `contenu.mjs` | La fiche et les textes | [07](07-contenu.md) |
 | `jeu.mjs` | Le pont vers ton serveur de jeu | [08](08-comptes.md) |
 | `double-auth.mjs` | La double authentification des comptes de jeu | [08](08-comptes.md#la-double-authentification) |
+| `bans.mjs`, `bannir.mjs` | Bannir un joueur | [08](08-comptes.md#bannir-un-joueur) |
 | `lancement.mjs`, `interne.mjs` | Lancement, Zaap et échange du jeton | [09](09-lancer-le-jeu.md) |
 | `release.mjs` | Fabriquer une version | [10](10-releases.md) |
+| `discord.mjs` | Facultatif : partager les actualités sur Discord | [07](07-contenu.md#partager-sur-discord) |
+| `sauvegarde.sh` | Les sauvegardes automatiques | [17](17-securite.md#sauvegardes) |
 
 ## Les réglages
 
@@ -60,6 +63,7 @@ import { ouvrirSession, sessionDe } from "./sessions.mjs"
 import * as contenu from "./contenu.mjs"
 import * as jeu from "./jeu.mjs"
 import * as lancement from "./lancement.mjs"
+import { raisonDuBan } from "./bans.mjs"
 import { demarrerLien } from "./lien.mjs"
 import "./interne.mjs"
 
@@ -81,6 +85,14 @@ async function corps(req) {
 function joueur(req) {
   const s = sessionDe(req.headers.authorization)
   if (!s) throw new Refus(401, "unauthorized", "session")
+  return s
+}
+
+/** Pareil, sauf si tu as banni ce joueur : pour créer, relier et jouer. */
+function autorise(req) {
+  const s = joueur(req)
+  const raison = raisonDuBan(s.pedbeqId)
+  if (raison !== null) throw new Refus(403, "banned-by-creator", raison)
   return s
 }
 
@@ -147,12 +159,14 @@ async function repondre(req, res) {
   // Joueurs
   if (route === "POST session") return json(verifie(ouvrirSession((await corps(req)).ticket)))
   if (route === "GET accounts") return json(jeu.comptesDe(joueur(req).pedbeqId))
-  if (route === "POST accounts/create") { const s = joueur(req); return json(verifie(jeu.creer(s.pedbeqId, await corps(req))), 201) }
-  if (route === "POST accounts/link") { const s = joueur(req); return json(verifie(jeu.relier(s.pedbeqId, await corps(req)))) }
+  if (route === "POST accounts/create") { const s = autorise(req); return json(verifie(jeu.creer(s.pedbeqId, await corps(req))), 201) }
+  if (route === "POST accounts/link") { const s = autorise(req); return json(verifie(jeu.relier(s.pedbeqId, await corps(req)))) }
+  if (route === "POST accounts/password") { const s = joueur(req); return json(verifie(jeu.changerMotDePasse(s.pedbeqId, await corps(req)))) }
+  if (route === "POST accounts/delete") { const s = joueur(req); return json(verifie(jeu.supprimer(s.pedbeqId, await corps(req)))) }
   if ((m = /^GET accounts\/(\d+)\/characters$/.exec(route))) return json(verifie(jeu.personnages(joueur(req).pedbeqId, Number(m[1]))))
   if ((m = /^GET accounts\/(\d+)\/totp$/.exec(route))) return json(verifie(jeu.etatDoubleAuth(joueur(req).pedbeqId, Number(m[1]))))
   if ((m = /^POST accounts\/totp\/(begin|enable|disable)$/.exec(route))) { const s = joueur(req); return json(verifie(jeu.doubleAuth(s.pedbeqId, m[1], await corps(req)))) }
-  if (route === "POST launch") { const s = joueur(req); return json(verifie(lancement.lancer(s.pedbeqId, await corps(req)))) }
+  if (route === "POST launch") { const s = autorise(req); return json(verifie(lancement.lancer(s.pedbeqId, await corps(req)))) }
   if (route === "POST launch/end") { const s = joueur(req); return json(lancement.terminer(s.pedbeqId, await corps(req))) }
   if ((m = /^POST zaap\/(\w+)$/.exec(route))) { const s = joueur(req); return json(verifie(lancement.zaap(s.pedbeqId, m[1], (await corps(req)).arguments ?? []))) }
 
@@ -191,9 +205,9 @@ Ouvre `http://127.0.0.1:8080/gateway/v1/info`. `gameId` vaut `null` : c'est norm
 
 - une vraie base de données à la place des fichiers JSON et de la mémoire ;
 - une limite du nombre d'essais par adresse IP et par compte ([page 17](17-securite.md)) ;
-- le bannissement, le changement de mot de passe et la suppression de compte ;
+- une page d'administration : ici, un bannissement se tape en ligne de commande ;
 - la boutique et les votes, si tu les veux ;
-- des sauvegardes, surtout de `gateway-key.pem` et `liaison.json`.
+- des [sauvegardes automatiques](17-securite.md#sauvegardes), surtout de `gateway-key.pem` et `liaison.json`.
 
 ---
 

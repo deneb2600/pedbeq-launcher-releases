@@ -1,6 +1,8 @@
 # 18 · Troubleshooting and questions
 
-**English** · [Français](fr/18-depannage.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/18-depannage.md)
+
+> This page is for creators. Players: see the [player guide](player-guide.md#questions-and-problems).
 
 ## My game is "offline"
 
@@ -25,6 +27,7 @@
 | `launch-sheet-invalid` | Broken JSON or path outside the folder | Check commas and paths |
 | `launch-program-missing` | The program is not in the version | Look at `.beq-ignore` |
 | `platform-unsupported` | System missing from the sheet | Add it, or it is intended |
+| The game opens in the wrong language, or without texts | `languages` missing from the sheet | [The game's languages](10-releases.md#the-games-languages) |
 | Download starting again from zero | `Range` handled badly | Answer `206` with `Content-Range` |
 | Challenge page instead of JSON | Cloudflare | Turn it off on `/gateway/` |
 

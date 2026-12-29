@@ -1,6 +1,6 @@
 # 16 · Joining the directory
 
-**English** · [Français](fr/16-publier.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/16-publier.md)
 
 As long as you have not asked for anything, your game is a draft: it works, but "Discover" does not show it.
 

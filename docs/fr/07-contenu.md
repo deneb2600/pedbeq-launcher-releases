@@ -1,6 +1,6 @@
 # 07 · Remplir la page du jeu
 
-[English](../07-content.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../07-content.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Tout ce que montre la page de ton jeu vient de ton Gateway : tu changes un texte, le launcher l'affiche.
 
@@ -118,6 +118,49 @@ Pour l'annuaire, le Hub reçoit `iconUrl` et `coverUrl` dans [`profile`](05-reli
 
 Si `commentsEnabled` ou `reactionsEnabled` vaut `true`, ajoute aussi les routes `news/{id}/social`, `reaction` et `comments` ([référence](19-reference-api.md#contenu-public)).
 
+## Partager sur Discord
+
+Une petite commande poste une actualité ou un patch note dans un salon de ton Discord. Pas besoin de bot : dans les paramètres du salon, ouvre **Intégrations → Webhooks**, crées-en un et copie son adresse.
+
+```js
+// fichier : discord.mjs — node discord.mjs news 1 | node discord.mjs patch 1
+import { actualites, fiche, notes } from "./contenu.mjs"
+import { ADRESSE, ecrire, lire } from "./reglages.mjs"
+
+const WEBHOOK = process.env.DISCORD_WEBHOOK // un secret : jamais dans le code
+const [genre, id] = process.argv.slice(2)
+const liste = { news: actualites(new URLSearchParams("limit=200")), patch: notes }[genre] ?? []
+const article = liste.find((p) => p.id === Number(id))
+if (!WEBHOOK || !article) throw new Error("DISCORD_WEBHOOK manque, ou cet article n'existe pas")
+
+const message = {
+  embeds: [{
+    title: article.title.slice(0, 256),
+    description: (article.summary || article.body).slice(0, 4000),
+    url: `https://pedbeq.com/g/${fiche.slug}/${genre === "news" ? "n" : "p"}/${article.id}`, // ouvre l'article dans le launcher
+    color: parseInt(fiche.themeColor.slice(1), 16),
+    timestamp: new Date(article.publishedAt * 1000).toISOString(),
+    ...(article.imageSha256 && { image: { url: `${ADRESSE}/gateway/v1/assets/${article.imageSha256}` } }),
+  }],
+  allowed_mentions: { parse: [] }, // un « @everyone » dans le texte ne prévient personne
+}
+const envoyer = (method, adresse) =>
+  fetch(adresse, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(message) })
+
+const envoyes = lire("discord.json", {}) // "news-1" → le numéro du message
+const cle = `${genre}-${article.id}`
+let reponse = envoyes[cle] && (await envoyer("PATCH", `${WEBHOOK}/messages/${envoyes[cle]}`))
+if (!reponse || reponse.status === 404) reponse = await envoyer("POST", WEBHOOK + "?wait=true") // nouveau, ou supprimé sur Discord
+if (!reponse.ok) throw new Error("Discord a répondu " + reponse.status)
+ecrire("discord.json", { ...envoyes, [cle]: (await reponse.json()).id })
+console.log("Partagé : " + article.title)
+```
+
+- Relancée pour le même article, elle **corrige** le message au lieu d'en poster un deuxième.
+- Celui qui a l'adresse du webhook peut écrire dans ton salon. Si elle fuite, supprime-le dans Discord et crées-en un autre.
+- Un salon par langue ? Un webhook pour chacun, et le texte dans sa langue.
+- Réponse `429` : tu envoies trop vite. Attends le temps donné dans `retry-after`.
+
 ## Documentation et aide
 
 - Un **espace** est une documentation complète. `spaces` donne la liste, `docs?space=guide` son menu, `docs/{slug}` une page.
@@ -131,6 +174,8 @@ Types de lien reconnus : `discord`, `website`, `support`, `doc`, `facebook`, `x`
 ## Les langues
 
 Le launcher ajoute `?lang=fr` (ou `en`, `es`…) à ses demandes. Réponds dans cette langue si tu as la traduction, sinon dans ta langue principale : une page dans une autre langue vaut mieux qu'une page vide.
+
+Cela concerne la page de ton jeu. Pour la langue **dans** le jeu, vois [la fiche de lancement](10-releases.md#les-langues-du-jeu).
 
 ---
 

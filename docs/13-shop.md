@@ -1,6 +1,6 @@
 # 13 · The shop
 
-**English** · [Français](fr/13-boutique.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/13-boutique.md)
 
 The shop is yours: the money goes straight to your PayPal or Stripe account. Pedbeq never receives or holds it.
 

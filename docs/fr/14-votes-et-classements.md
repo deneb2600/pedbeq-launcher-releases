@@ -1,6 +1,6 @@
 # 14 · Votes et classements
 
-[English](../14-votes-and-leaderboards.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../14-votes-and-leaderboards.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Les deux sont facultatifs. Sans eux, réponds `404` et le reste du jeu marche normalement.
 

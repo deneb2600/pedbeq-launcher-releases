@@ -1,6 +1,6 @@
 # 15 · Tester avant de publier
 
-[English](../15-testing.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../15-testing.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 Teste dans cet ordre. Chaque étape vérifie une seule chose, donc une panne est facile à situer.
 

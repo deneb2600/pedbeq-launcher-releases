@@ -1,6 +1,6 @@
 # 01 · How Pedbeq works
 
-**English** · [Français](fr/01-comprendre.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/01-comprendre.md)
 
 Three programs work together. You provide only one: the Gateway, next to your game server.
 

@@ -1,6 +1,6 @@
 # 02 · Par où commencer
 
-[English](../02-getting-started.md) · **Français**
+[<img src="../../images/flags/en.svg" width="20" height="14" alt=""> English](../02-getting-started.md) · <img src="../../images/flags/fr.svg" width="20" height="14" alt=""> **Français**
 
 ## Ce qu'il te faut
 

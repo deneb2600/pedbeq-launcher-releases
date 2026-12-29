@@ -1,6 +1,6 @@
 # 03 · Putting your Gateway online
 
-**English** · [Français](fr/03-heberger.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/03-heberger.md)
 
 The launcher must be able to reach your Gateway at a public HTTPS address. The simplest way: your program listens in HTTP on the machine, and a proxy takes care of the certificate.
 

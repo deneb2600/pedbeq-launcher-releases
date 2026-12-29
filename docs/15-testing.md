@@ -1,6 +1,6 @@
 # 15 · Testing before you publish
 
-**English** · [Français](fr/15-tester.md)
+<img src="../images/flags/en.svg" width="20" height="14" alt=""> **English** · [<img src="../images/flags/fr.svg" width="20" height="14" alt=""> Français](fr/15-tester.md)
 
 Test in this order. Each step checks one thing only, so a failure is easy to locate.
 
