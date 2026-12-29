@@ -37,6 +37,7 @@ A secret sent to GitHub once is lost, even if deleted afterwards: change it.
 | Action | Reasonable starting limit |
 |---|---|
 | Game account password | 5 attempts in 10 minutes, per account **and** per IP address |
+| Two-step code of a game account | 5 wrong codes in 10 minutes, per account |
 | Account creation | 5 per hour per IP address |
 | Refused tickets | 20 in 10 minutes per IP address |
 
@@ -46,7 +47,7 @@ A limit per address alone is not enough: an attacker has many. And return the sa
 
 - Hash with scrypt, bcrypt or Argon2. MD5 and SHA-1 alone do not protect.
 - Never write them to a log, even during a test.
-- Offer two-factor authentication, at least to your team.
+- Offer [two-step verification](08-accounts.md#two-step-verification) on game accounts, and require it from your team.
 
 ## Administration
 

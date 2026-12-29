@@ -49,6 +49,32 @@ Salons par langue, messages privés, amis, mentions, GIF et notifications. Le ch
 | **Aide, documentation et FAQ** | **Profil, niveaux et badges** |
 | <img src="images/launcher-help.webp" alt="La page d'aide d'un jeu"> | <img src="images/launcher-profile.webp" alt="Le profil d'un joueur"> |
 
+### La double authentification pour chaque compte de jeu
+
+Chaque compte de jeu peut avoir **sa propre** double authentification. Tu l'actives compte par compte, sur les serveurs qui la proposent, et elle est toujours facultative.
+
+<img src="images/launcher-two-step.webp" alt="Activer la double authentification dans les paramètres d'un compte de jeu" width="900">
+
+1. Ouvre **Comptes**, puis **Paramètres du compte** et l'onglet **Sécurité**.
+2. Scanne le QR code avec une application d'authentification (Google Authenticator ou une autre).
+3. Tape les 6 chiffres : elle est activée. Garde les 8 codes de secours affichés à ce moment dans un endroit sûr. Ils ne sont montrés qu'une fois.
+
+| Ce que tu fais | Le code est demandé ? |
+|---|---|
+| Cliquer sur **Jouer** dans le launcher | Non : le launcher n'utilise pas le mot de passe du compte |
+| Ajouter le compte à un compte Pedbeq | Oui |
+| Changer son mot de passe ou le supprimer | Oui |
+| Désactiver la double authentification | Oui |
+| Taper le mot de passe directement dans le jeu, sans le launcher | L'entrée est refusée : le jeu ne peut pas demander le code |
+
+Le code est demandé **à chaque fois** que le mot de passe sert : il n'y a pas de délai pendant lequel il est oublié. Quelqu'un qui vole le mot de passe ne peut donc rien faire avec lui seul.
+
+**Ce qu'elle ne protège pas :** quelqu'un qui utilise ton PC avec le launcher connecté peut cliquer sur Jouer. Sur un PC partagé, déconnecte-toi de Pedbeq.
+
+**Téléphone perdu ?** Tape un code de secours à la place des 6 chiffres. Chacun marche une fois. S'il ne t'en reste plus, contacte l'équipe du serveur.
+
+Ton compte Pedbeq a sa propre double authentification, séparée de celle des comptes de jeu (**Profil → Sécurité**). Son code est demandé quand tu te connectes au launcher.
+
 ### Des mises à jour légères et vérifiées
 
 Le launcher télécharge seulement les morceaux qui ont changé, reprend après une coupure et répare un jeu abîmé. Chaque version est signée par le serveur du créateur : une version modifiée en route est refusée.
@@ -81,7 +107,7 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 | [05 · Relier le Gateway à Pedbeq](docs/fr/05-relier-au-hub.md) | La clé, le code de liaison et la connexion permanente |
 | [06 · Reconnaître les joueurs](docs/fr/06-joueurs-et-sessions.md) | Vérifier un ticket, ouvrir une session |
 | [07 · Remplir la page du jeu](docs/fr/07-contenu.md) | Fiche, images, actualités, documentation, aide |
-| [08 · Les comptes de jeu](docs/fr/08-comptes.md) | Créer, relier, lister les comptes et les personnages |
+| [08 · Les comptes de jeu](docs/fr/08-comptes.md) | Créer, relier, lister les comptes et les personnages, double authentification |
 
 ### 3. Lancer et distribuer le jeu
 

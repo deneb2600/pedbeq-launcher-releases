@@ -37,6 +37,7 @@ Un secret envoyé une fois sur GitHub est perdu, même supprimé ensuite : chang
 | Action | Limite de départ raisonnable |
 |---|---|
 | Mot de passe d'un compte de jeu | 5 essais en 10 minutes, par compte **et** par adresse IP |
+| Code de double authentification d'un compte de jeu | 5 mauvais codes en 10 minutes, par compte |
 | Création de compte | 5 par heure et par adresse IP |
 | Tickets refusés | 20 en 10 minutes par adresse IP |
 
@@ -46,7 +47,7 @@ Une limite par adresse seulement ne suffit pas : un attaquant en a beaucoup. Et 
 
 - Hache avec scrypt, bcrypt ou Argon2. MD5 et SHA-1 seuls ne protègent pas.
 - Ne les écris jamais dans un journal, même pendant un essai.
-- Propose la double authentification, au moins à ton équipe.
+- Propose la [double authentification](08-comptes.md#la-double-authentification) sur les comptes de jeu, et exige-la de ton équipe.
 
 ## L'administration
 

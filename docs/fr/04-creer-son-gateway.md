@@ -16,6 +16,7 @@ Crée un dossier, puis copie chaque bloc dans le fichier indiqué sur sa premiè
 | `sessions.mjs` | Tickets et sessions | [06](06-joueurs-et-sessions.md) |
 | `contenu.mjs` | La fiche et les textes | [07](07-contenu.md) |
 | `jeu.mjs` | Le pont vers ton serveur de jeu | [08](08-comptes.md) |
+| `double-auth.mjs` | La double authentification des comptes de jeu | [08](08-comptes.md#la-double-authentification) |
 | `lancement.mjs`, `interne.mjs` | Lancement, Zaap et échange du jeton | [09](09-lancer-le-jeu.md) |
 | `release.mjs` | Fabriquer une version | [10](10-releases.md) |
 
@@ -149,6 +150,8 @@ async function repondre(req, res) {
   if (route === "POST accounts/create") { const s = joueur(req); return json(verifie(jeu.creer(s.pedbeqId, await corps(req))), 201) }
   if (route === "POST accounts/link") { const s = joueur(req); return json(verifie(jeu.relier(s.pedbeqId, await corps(req)))) }
   if ((m = /^GET accounts\/(\d+)\/characters$/.exec(route))) return json(verifie(jeu.personnages(joueur(req).pedbeqId, Number(m[1]))))
+  if ((m = /^GET accounts\/(\d+)\/totp$/.exec(route))) return json(verifie(jeu.etatDoubleAuth(joueur(req).pedbeqId, Number(m[1]))))
+  if ((m = /^POST accounts\/totp\/(begin|enable|disable)$/.exec(route))) { const s = joueur(req); return json(verifie(jeu.doubleAuth(s.pedbeqId, m[1], await corps(req)))) }
   if (route === "POST launch") { const s = joueur(req); return json(verifie(lancement.lancer(s.pedbeqId, await corps(req)))) }
   if (route === "POST launch/end") { const s = joueur(req); return json(lancement.terminer(s.pedbeqId, await corps(req))) }
   if ((m = /^POST zaap\/(\w+)$/.exec(route))) { const s = joueur(req); return json(verifie(lancement.zaap(s.pedbeqId, m[1], (await corps(req)).arguments ?? []))) }
@@ -188,7 +191,7 @@ Ouvre `http://127.0.0.1:8080/gateway/v1/info`. `gameId` vaut `null` : c'est norm
 
 - une vraie base de données à la place des fichiers JSON et de la mémoire ;
 - une limite du nombre d'essais par adresse IP et par compte ([page 17](17-securite.md)) ;
-- le bannissement, la double authentification et la suppression de compte ;
+- le bannissement, le changement de mot de passe et la suppression de compte ;
 - la boutique et les votes, si tu les veux ;
 - des sauvegardes, surtout de `gateway-key.pem` et `liaison.json`.
 

@@ -49,6 +49,32 @@ Rooms by language, private messages, friends, mentions, GIFs and notifications. 
 | **Help, documentation and FAQ** | **Profile, levels and badges** |
 | <img src="images/launcher-help.webp" alt="A game's help page"> | <img src="images/launcher-profile.webp" alt="A player's profile"> |
 
+### Two-step verification for each game account
+
+Each game account can have **its own** two-step verification. You turn it on account by account, on the servers that offer it, and it is always optional.
+
+<img src="images/launcher-two-step.webp" alt="Turning on two-step verification in a game account's settings" width="900">
+
+1. Open **Accounts**, then the account's **Account settings** and the **Security** tab.
+2. Scan the QR code with an authenticator app (Google Authenticator or another one).
+3. Type the 6 digits: it is on. Keep the 8 recovery codes shown at that moment somewhere safe. They are shown only once.
+
+| What you do | Is the code asked for? |
+|---|---|
+| Click **Play** in the launcher | No: the launcher does not use the account's password |
+| Add the account to a Pedbeq account | Yes |
+| Change its password or delete it | Yes |
+| Turn two-step verification off | Yes |
+| Type the password straight into the game, without the launcher | Entry is refused: the game cannot ask for the code |
+
+The code is asked for **every time** the password is used: there is no waiting period during which it is skipped. Someone who steals the password therefore cannot do anything with it alone.
+
+**What it does not protect against:** someone using your PC while the launcher is signed in can click Play. Sign out of Pedbeq on a shared PC.
+
+**Lost your phone?** Type a recovery code instead of the 6 digits. Each one works once. With no code left, contact the server's team.
+
+Your Pedbeq account has its own two-step verification, separate from the game accounts (**Profile → Security**). Its code is asked for when you sign in to the launcher.
+
 ### Light, verified updates
 
 The launcher downloads only the pieces that changed, resumes after a disconnection and repairs a damaged game. Every version is signed by the creator's server: a version modified on the way is refused.
@@ -81,7 +107,7 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 | [05 · Linking the Gateway to Pedbeq](docs/05-link-to-pedbeq.md) | The key, the pairing code and the permanent connection |
 | [06 · Recognising players](docs/06-players-and-sessions.md) | Checking a ticket, opening a session |
 | [07 · Filling the game page](docs/07-content.md) | Card, images, news, documentation, help |
-| [08 · Game accounts](docs/08-accounts.md) | Creating, linking and listing accounts and characters |
+| [08 · Game accounts](docs/08-accounts.md) | Creating, linking and listing accounts and characters, two-step verification |
 
 ### 3. Launch and distribute the game
 

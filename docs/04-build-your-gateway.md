@@ -16,6 +16,7 @@ Create a folder, then copy each block into the file named on its first line.
 | `sessions.mjs` | Tickets and sessions | [06](06-players-and-sessions.md) |
 | `content.mjs` | The card and the texts | [07](07-content.md) |
 | `game.mjs` | The bridge to your game server | [08](08-accounts.md) |
+| `two-step.mjs` | Two-step verification of game accounts | [08](08-accounts.md#two-step-verification) |
 | `launch.mjs`, `internal.mjs` | Launch, Zaap and token exchange | [09](09-launching-the-game.md) |
 | `release.mjs` | Building a version | [10](10-releases.md) |
 
@@ -149,6 +150,8 @@ async function respond(req, res) {
   if (route === "POST accounts/create") { const s = player(req); return json(check(game.createAccount(s.pedbeqId, await readBody(req))), 201) }
   if (route === "POST accounts/link") { const s = player(req); return json(check(game.linkAccount(s.pedbeqId, await readBody(req)))) }
   if ((m = /^GET accounts\/(\d+)\/characters$/.exec(route))) return json(check(game.characters(player(req).pedbeqId, Number(m[1]))))
+  if ((m = /^GET accounts\/(\d+)\/totp$/.exec(route))) return json(check(game.twoStepState(player(req).pedbeqId, Number(m[1]))))
+  if ((m = /^POST accounts\/totp\/(begin|enable|disable)$/.exec(route))) { const s = player(req); return json(check(game.twoStepAction(s.pedbeqId, m[1], await readBody(req)))) }
   if (route === "POST launch") { const s = player(req); return json(check(launch.start(s.pedbeqId, await readBody(req)))) }
   if (route === "POST launch/end") { const s = player(req); return json(launch.finish(s.pedbeqId, await readBody(req))) }
   if ((m = /^POST zaap\/(\w+)$/.exec(route))) { const s = player(req); return json(check(launch.zaap(s.pedbeqId, m[1], (await readBody(req)).arguments ?? []))) }
@@ -188,7 +191,7 @@ Open `http://127.0.0.1:8080/gateway/v1/info`. `gameId` is `null`: that is normal
 
 - a real database instead of JSON files and memory;
 - a limit on attempts per IP address and per account ([page 17](17-security.md));
-- bans, two-factor authentication and account deletion;
+- bans, password change and account deletion;
 - the shop and the votes, if you want them;
 - backups, above all of `gateway-key.pem` and `pairing.json`.
 

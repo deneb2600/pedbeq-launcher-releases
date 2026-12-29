@@ -107,13 +107,17 @@ The following routes require `Authorization: Bearer <token>`.
 | `POST accounts/password` | `{ accountId, currentPassword, newPassword, code }` |
 | `POST accounts/order` | `{ accountIds }` |
 | `POST accounts/look` | `{ accountId, avatar, characterOrder }` |
+| `GET accounts/{id}/totp` | Returns `{ on, recoveryLeft }` |
+| `POST accounts/totp/begin` | `{ accountId }`. Returns `{ secret, uri }` |
+| `POST accounts/totp/enable` | `{ accountId, code }`. Returns `{ recoveryCodes }`, shown once |
+| `POST accounts/totp/disable` | `{ accountId, password, code }` |
 | `GET accounts/{id}/characters` | Returns `[{ id, name, level, breed, sex, look }]` |
 
 | Error | HTTP code |
 |---|---|
-| `not-your-account`, `totp-required` | 403 |
+| `not-your-account`, `totp-required`, `wrong-code` | 403 |
 | `banned-by-creator`, with your reason in `message` | 403 |
-| `already-linked` | 409 |
+| `already-linked`, `totp-already-on`, `totp-not-started` | 409 |
 | `too-many-attempts` | 429 |
 | `bad-request` + `invalid-login`, `invalid-password`, `invalid-nickname`, `login-taken`, `nickname-taken`, `wrong-credentials`, `too-many-accounts` | 400 |
 
