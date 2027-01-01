@@ -6,8 +6,11 @@ Installer le launcher, créer ton compte, choisir la bonne qualité, et quoi fai
 
 - [Installer le launcher](#installer-le-launcher)
 - [Ton compte Pedbeq](#ton-compte-pedbeq)
-- [Le village des fêtes](#le-village-des-fêtes)
-- [Boutique, votes et Jeux & lots](#boutique-votes-et-jeux--lots)
+- [Points, niveaux et badges](#points-niveaux-et-badges)
+- [Jouer avec plusieurs comptes](#jouer-avec-plusieurs-comptes)
+- [Boutique](#boutique)
+- [Vote & gagne](#vote--gagne)
+- [Jeux & lots](#jeux--lots)
 - [Qualité graphique et réglages](#qualité-graphique-et-réglages)
 - [Vie privée et signalements](#vie-privée-et-signalements)
 - [Questions et problèmes](#questions-et-problèmes)
@@ -131,65 +134,108 @@ Les comptes de jeu ont leur propre double authentification : [voir la page de pr
 - Si tu as créé un jeu encore publié, retire-le d'abord.
 - **Tes comptes de jeu ne sont pas supprimés** : ils sont chez chaque serveur. Supprime-les avant, dans l'onglet **Comptes** de chaque jeu, tant que tu peux encore entrer.
 
-## Le village des fêtes
+## Points, niveaux et badges
 
-Pendant les fêtes, un village occupe le haut de la page Pedbeq. Chaque maison est un joueur en ligne : 100 au plus, choisis par leur place au classement des points. Les mieux classés habitent près du pont, et la tienne est toujours là.
+Ton compte Pedbeq gagne des points, les mêmes pour tous les serveurs :
 
-<img src="../../images/launcher-village.webp" alt="Le village des fêtes, avec la carte d'un joueur" width="900">
+- en ouvrant Pedbeq chaque jour ;
+- en jouant ;
+- en parlant dans le chat ;
+- en votant pour Pedbeq ;
+- en invitant un joueur, quand il atteint le niveau 2.
 
-| Ce que tu vois | Ce que ça veut dire |
-|---|---|
-| Une cabane, une maison, un manoir ou un château | Le niveau Pedbeq du joueur : plus il monte, plus sa maison est grande |
-| La cheminée fume | Il est en train de jouer |
-| Les fenêtres sont sombres | Il est absent |
-| La couleur du toit | La couleur de son pseudo |
-| Un drapeau or, argent ou bronze | Les trois mieux classés parmi les joueurs en ligne |
-| Une lanterne monte dans le ciel | Un joueur vient d'arriver |
+**Profil → Mes points** montre combien chacun rapporte, et la limite par jour quand il y en a une. Les points font monter ton niveau et ta place au classement. Ils se dépensent aussi en **cosmétiques** pour ton profil : dépenser ne fait pas baisser ton niveau.
 
-Passe la souris sur une maison pour voir le niveau du joueur, sa place et son jeu. Clique pour ouvrir sa carte.
+Les **badges** récompensent ce que tu fais. **Mes badges** dit comment obtenir ceux qui te manquent.
 
-Le décor suit l'année :
+Pendant les fêtes, un petit village décore la page Pedbeq : chaque maison est un joueur en ligne. Un bouton le cache.
 
-| Période | Décor |
-|---|---|
-| 1er au 30 décembre | Noël |
-| 31 décembre au 10 janvier | Nouvel An |
-| 11 janvier à fin février | Hiver |
-| De 8 jours avant Pâques à 7 jours après | Pâques |
-| 18 octobre au 2 novembre | Halloween |
+## Jouer avec plusieurs comptes
 
-Un bouton cache le village, un autre le remontre. En statut **Hors ligne**, les autres ne voient pas ta maison.
+Lance un deuxième compte depuis l'onglet **Comptes** : il s'ouvre dans un nouvel onglet de la même fenêtre. Tu peux mettre deux onglets côte à côte, ou en sortir un dans sa propre fenêtre.
 
-## Boutique, votes et Jeux & lots
+Chaque serveur fixe le nombre de comptes ouverts en même temps. Si tu l'atteins, ferme un compte avant d'en ouvrir un autre.
 
-Chaque serveur choisit ce qu'il ouvre : un onglet absent n'est pas un problème de ton launcher.
+## Boutique
 
-### La boutique
+Chaque serveur choisit ce qu'il ouvre : si l'onglet **Boutique**, **Vote & gagne** ou **Jeux & lots** n'est pas là, ce n'est pas un problème de ton launcher.
 
 - **Chercher** : tape un nom dans la barre de recherche, au-dessus des catégories. Seuls les articles trouvés s'affichent. Un serveur peut retirer cette barre.
 - **Un article** : clique dessus pour voir ce qu'il contient avant de payer.
+- **Deux prix** : certains articles se paient en argent ou avec la monnaie du jeu. Tu choisis en achetant.
+- **Payer** : selon le serveur, par carte bancaire, Google Pay, Apple Pay ou PayPal. Le paiement s'ouvre dans ton navigateur, puis le launcher se met à jour tout seul.
 - **Un badge de couleurs** : l'objet prend les couleurs de ton personnage.
 
-### Vote & gagne
+Tes commandes sont dans **Profil → Mes achats**.
 
-Vote, puis reviens dans le launcher : ton vote est vérifié et la récompense part sur le compte de jeu choisi. Un compte à rebours dit quand tu peux revoter.
+## Vote & gagne
 
-### Jeux & lots
+1. Choisis le compte de jeu qui reçoit la récompense.
+2. Clique sur **Voter** : le site de vote s'ouvre dans ton navigateur. S'il demande un code, il est déjà copié : colle-le.
+3. Reviens dans le launcher. Ton vote est vérifié et la récompense part sur ton compte.
 
-Tu y joues avec des **tickets**, gagnés en votant pour ce serveur. Choisis d'abord le compte de jeu qui reçoit les lots.
+Un compte à rebours dit quand tu peux revoter. Selon le serveur, tu trouves aussi :
 
-| Jeu | Comment ça marche |
+| | Ce que c'est |
 |---|---|
-| **La roue** | 1 ticket le tour. Chaque part a la taille de la vraie chance |
-| **Grattage** | 1 ticket. Trois images pareilles : tu gagnes le lot |
-| **Jackpot** | 1 ticket donne 2 tours, 5 tickets en donnent 11, 10 tickets en donnent 23. Trois images pareilles sur la ligne dorée : tu gagnes |
-| **Grand tirage** | Un lot et un seul gagnant par semaine. Plus tu mets de tickets, plus tu as de chances, jusqu'à la limite affichée |
+| **Coffre surprise** | Une récompense tirée au hasard, à ouvrir après ton vote |
+| **Série** | Voter plusieurs jours d'affilée donne des récompenses en plus. Un **bouclier** sauve ta série si tu rates un jour |
+| **Objectif du serveur** | Les votes de tous les joueurs s'additionnent : chaque palier récompense ceux qui ont assez voté, avec leur vote suivant |
+| **Podium du mois** | Les meilleurs votants du mois gagnent un prix, donné avec leur premier vote du mois suivant |
 
-Le résultat est tiré par le serveur du jeu, pas par ton PC. Les lots et les chances sont choisis par son équipe.
+## Jeux & lots
+
+Quatre jeux où tu dépenses des **tickets** pour gagner des lots dans le jeu.
+
+<img src="../../images/launcher-lottery.webp" alt="L'onglet Jeux & lots : la roue, les lots et leurs chances" width="900">
+
+### Comment jouer
+
+1. **Gagne des tickets** en votant pour ce serveur. Le bouton **Voter**, en haut, dit combien un vote en donne.
+2. **Choisis le compte de jeu** qui reçoit les lots.
+3. **Choisis un jeu** et regarde la liste **Les lots** : chaque lot y est avec sa chance.
+4. **Joue.** Ton lot part aussitôt sur le compte choisi.
+
+| Jeu | Prix | Comment gagner |
+|---|---|---|
+| **La roue** | 1 ticket | Clique au centre. Chaque part a la taille de la vraie chance |
+| **Grattage** | 1 ticket | Gratte avec la souris, ou clique sur **Tout gratter**. Trois images pareilles : tu gagnes ce lot |
+| **Jackpot** | 1 tour | Échange des tickets contre des tours, puis tire le levier. Trois images pareilles sur la ligne dorée : tu gagnes |
+| **Grand tirage** | 1 ticket par chance | Un lot et un seul gagnant chaque semaine. Mets plusieurs tickets pour augmenter tes chances, jusqu'à la limite affichée |
+
+Plus tu prends de tours de jackpot à la fois, plus tu en reçois : chez Arcana, 1 ticket en donne 2, 5 tickets en donnent 11 et 10 tickets en donnent 23.
+
+### Ce que tu peux voir
+
+| À l'écran | Ce que ça veut dire |
+|---|---|
+| **1 ticket offert**, **1 tour gratuit** | Pas de lot, mais ce que tu as joué t'est rendu |
+| **Aucun gain** | Perdu cette fois |
+| **Épuisé** | Ce lot a déjà été assez gagné pour le moment. Il peut revenir |
+| Un cadeau en haut de l'onglet | L'équipe du serveur t'offre des tickets. Il se prend une fois |
+| « Ton lot est gardé » | Le serveur de jeu ne répond pas. Ton lot arrivera tout seul, tu n'as rien à faire |
+
+### Retrouver ses gains
+
+**Profil → Mes gains** garde tes lots, tes cadeaux et tes récompenses de vote. **Livré** : c'est sur ton compte de jeu. **En attente** : ça va arriver.
+
+### Les questions courantes
+
+**Est-ce que mon PC ou ma façon de jouer change le résultat ?** Non. Le serveur tire le résultat avant l'animation. Tirer le levier plus fort ou cliquer au bon moment ne change rien.
+
+**Je n'ai pas gagné depuis longtemps, ma chance augmente ?** Non. Chaque tour est indépendant, et 1 % ne veut pas dire « un lot tous les 100 tours ».
+
+**Puis-je acheter des tickets ?** Non, ils se gagnent en votant ou se reçoivent en cadeau.
+
+**Mes tickets marchent-ils sur un autre serveur ?** Non, chaque serveur a les siens. Ils sont liés à ton compte Pedbeq : tous tes comptes de jeu de ce serveur les partagent.
+
+**J'ai gagné le grand tirage, que dois-je faire ?** Rien : le lot part sur le compte choisi quand tu as mis tes tickets.
+
+**Mon lot n'arrive pas.** Regarde **Mes gains**. S'il est marqué **Livré** mais que tu ne le trouves pas, contacte l'équipe de ce serveur avec le nom du lot et l'heure.
 
 ### Les points rouges
 
-Un point rouge montre ce qui est nouveau ou ce qui t'attend, par exemple un vote possible.
+Un point rouge montre ce qui est nouveau ou ce qui t'attend, par exemple un vote possible ou un cadeau.
 
 ## Qualité graphique et réglages
 
@@ -262,7 +308,7 @@ Pour un problème **dans** un jeu (triche, insultes, objet perdu), contacte l'é
 
 **Le jeu est lent.** Choisis une qualité plus basse pour ce jeu, et regarde quelle carte graphique il utilise.
 
-**Le jeu est hors ligne.** Son serveur est arrêté ou en maintenance. Regarde les actualités du jeu ou son Discord.
+**Le jeu est hors ligne ou en maintenance.** Son équipe l'a arrêté ou y travaille : tu pourras jouer à son retour. Regarde les actualités du jeu ou son Discord.
 
 **J'ai payé et je n'ai rien reçu.** Regarde **Profil → Mes achats**. L'argent va au créateur du jeu, pas à Pedbeq : contacte l'équipe de ce serveur avec la date et le nom de l'article.
 

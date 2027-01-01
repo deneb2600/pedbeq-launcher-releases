@@ -43,12 +43,6 @@ Rooms by language, private messages, friends, mentions, GIFs and notifications. 
 
 <img src="images/launcher-discover.webp" alt="The Discover page with several servers" width="900">
 
-### A village for the festivities
-
-At Christmas, New Year, in winter, at Easter and Halloween, a village fills the top of the Pedbeq page. Each house is an online player: it grows with their level, and its chimney smokes while they play. [The player guide explains it all](docs/player-guide.md#the-festive-village).
-
-<img src="images/launcher-village.webp" alt="The festive village, at the top of the Pedbeq page" width="900">
-
 ### A complete page for each game
 
 | Game accounts | Shop |
@@ -59,7 +53,23 @@ At Christmas, New Year, in winter, at Easter and Halloween, a village fills the 
 | **Help, documentation and FAQ** | **Profile, levels and badges** |
 | <img src="images/launcher-help.webp" alt="A game's help page"> | <img src="images/launcher-profile.webp" alt="A player's profile"> |
 
-A server can also open **Games & prizes**: a wheel, a scratch card, a jackpot and a grand draw every week, played with tickets earned by voting.
+### Games & prizes: tickets for voting, prizes in the game
+
+Voting earns tickets. Players spend them in four games, and the prize arrives on their game account.
+
+<img src="images/launcher-lottery.webp" alt="The Games & prizes tab: the wheel, the prizes and their chances" width="900">
+
+| Game | The idea |
+|---|---|
+| **The wheel** | Each slice is as wide as its real chance |
+| **Scratch card** | Three matching pictures under the coating: a win |
+| **Jackpot** | Three matching pictures on the golden line: a win |
+| **Grand draw** | One prize and a single winner every week |
+
+- **Player**: every prize and its chance are shown before you play. [How to play](docs/player-guide.md#games--prizes).
+- **Creator**: you choose the games, the prizes and the chances, and your server draws the result. [Opening Games & prizes on your server](docs/games-and-prizes.md), with a complete example.
+
+Each server decides whether to open this tab.
 
 ### Two-step verification for each game account
 
@@ -107,7 +117,7 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 
 | Page | What you will find |
 |---|---|
-| [Player guide](docs/player-guide.md) | Installation, Pedbeq account, festive village, shop, votes and tickets, graphics quality, privacy, questions |
+| [Player guide](docs/player-guide.md) | Installation, Pedbeq account, points, shop, votes, Games & prizes, graphics quality, privacy, questions |
 
 ### 1. Understand and prepare
 
@@ -141,7 +151,8 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 | Page | What you will find |
 |---|---|
 | [13 · The shop](docs/13-shop.md) | Catalogue, orders, payment, delivery |
-| [14 · Votes and leaderboards](docs/14-votes-and-leaderboards.md) | Vote & win, Games & prizes and leaderboards |
+| [14 · Votes and leaderboards](docs/14-votes-and-leaderboards.md) | Vote & win, rewards and leaderboards |
+| [Games & prizes](docs/games-and-prizes.md) | Wheel, scratch card, jackpot and grand draw: a complete example, the prizes, the chances, the rules |
 | [15 · Testing before you publish](docs/15-testing.md) | Local tests, then by address |
 | [16 · Joining the directory](docs/16-publishing.md) | Submitting the game, statuses, share links |
 

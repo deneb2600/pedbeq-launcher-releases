@@ -146,6 +146,7 @@ The following routes require `Authorization: Bearer <token>`.
 | `GET shop/icons/{id}` | Its PNG image |
 | `POST shop/orders` | `{ productId, accountId, characterId, pay, provider }` → `{ order, error }` |
 | `GET shop/orders`, `GET shop/orders/{id}` | The player's orders |
+| `GET shop/game-carts/{cartId}` | A purchase started in the game → `{ productId, accountId }` |
 | `GET shop/return?order=` | Return page after the payment |
 | `POST shop/webhooks/{provider}` | Called by PayPal or Stripe |
 
@@ -153,12 +154,12 @@ The following routes require `Authorization: Bearer <token>`.
 
 | Route | Body or answer |
 |---|---|
-| `GET votes` | `{ sites, rewards, monthVotes, … }` |
+| `GET votes` | `{ sites, rewards, monthVotes, streak, goal, podiumWaiting, now }` ([details](14-votes-and-leaderboards.md#the-rewards)) |
 | `POST votes/start` | `{ accountId, site }` |
 | `POST votes/check` | `{ claimId }` |
 | `POST votes/{id}/open` | Opens a chest |
 | `GET votes/history` | The player's votes |
-| `GET lottery` | [Games & prizes](14-votes-and-leaderboards.md#games--prizes), or `{ open: false }` |
+| `GET lottery` | [Games & prizes](games-and-prizes.md#the-fields), or `{ open: false }` |
 | `POST lottery/play` | `{ accountId, game, version }` → `{ tickets, turns, play }` |
 | `POST lottery/turns` | `{ accountId, tickets }` |
 | `POST lottery/draw` | `{ accountId, version }` |
@@ -166,6 +167,8 @@ The following routes require `Authorization: Bearer <token>`.
 | `GET lottery/history` | The player's latest prizes and gifts taken |
 | `GET ladders`, `GET ladders/{id}` | Leaderboards |
 | `GET ladders/votes?period=current\|previous` | Best voters |
+
+The errors of Games & prizes are on [its page](games-and-prizes.md#the-fields).
 
 ## The creator's PC
 
@@ -175,6 +178,9 @@ Optional: these routes are for "My servers" in the launcher. Once the PC is link
 |---|---|
 | `POST devices/link` | `{ login, password, ticket, name, code }` → `{ key, device }` |
 | `GET devices/me`, `DELETE devices/{id}` | See and remove linked PCs |
+| `GET devices/server` | The machine: `{ online, playersOnline, playersToday, downloadsToday, downloadsNow, machine, gateway }` |
+| `GET devices/server/cpu` | `{ cpu }`, in percent |
+| `GET devices/alerts`, `POST devices/alerts` | The alerts: `{ alerts: [{ kind, on, threshold }] }` |
 | `GET devices/game/systems`, `POST devices/game/systems` | The game's systems |
 | `GET devices/source/files` | What the Gateway already has, in gzip |
 | `POST devices/source/plan` | `{ files }` → `{ missing }`: what must be sent |

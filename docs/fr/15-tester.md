@@ -47,6 +47,12 @@ Demande à un ami, sur un PC qui n'a jamais eu ton jeu :
 - [ ] jouer, fermer, rejouer ;
 - [ ] ouvrir deux comptes en même temps.
 
+Si tu les as ouverts :
+
+- [ ] boutique : acheter avec les clés de test, recevoir l'objet une seule fois ;
+- [ ] votes : voter, recevoir la récompense, puis voir le compte à rebours ;
+- [ ] Jeux & lots : suivre [sa propre liste](jeux-et-lots.md#avant-douvrir).
+
 ## 5. Une mise à jour
 
 - [ ] change un petit fichier, publie, vérifie que le téléchargement est petit ;
@@ -64,4 +70,4 @@ Demande à un ami, sur un PC qui n'a jamais eu ton jeu :
 ---
 
 <!-- nav -->
-[← 14 · Votes et classements](14-votes-et-classements.md) · [Sommaire](../../README.fr.md#sommaire) · [16 · Entrer dans l'annuaire →](16-publier.md)
+[← Jeux & lots](jeux-et-lots.md) · [Sommaire](../../README.fr.md#sommaire) · [16 · Entrer dans l'annuaire →](16-publier.md)

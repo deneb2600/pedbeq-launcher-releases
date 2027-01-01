@@ -47,6 +47,12 @@ Ask a friend, on a PC that never had your game, to:
 - [ ] play, close, play again;
 - [ ] open two accounts at the same time.
 
+If you opened them:
+
+- [ ] shop: buy with the test keys, receive the item only once;
+- [ ] votes: vote, receive the reward, then see the countdown;
+- [ ] Games & prizes: follow [its own list](games-and-prizes.md#before-opening).
+
 ## 5. An update
 
 - [ ] change a small file, publish, check that the download is small;
@@ -64,4 +70,4 @@ Ask a friend, on a PC that never had your game, to:
 ---
 
 <!-- nav -->
-[← 14 · Votes and leaderboards](14-votes-and-leaderboards.md) · [Contents](../README.md#table-of-contents) · [16 · Joining the directory →](16-publishing.md)
+[← Games & prizes](games-and-prizes.md) · [Contents](../README.md#table-of-contents) · [16 · Joining the directory →](16-publishing.md)

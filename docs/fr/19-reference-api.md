@@ -146,6 +146,7 @@ Les routes suivantes demandent `Authorization: Bearer <token>`.
 | `GET shop/icons/{id}` | Son image PNG |
 | `POST shop/orders` | `{ productId, accountId, characterId, pay, provider }` → `{ order, error }` |
 | `GET shop/orders`, `GET shop/orders/{id}` | Les commandes du joueur |
+| `GET shop/game-carts/{cartId}` | Un achat commencé dans le jeu → `{ productId, accountId }` |
 | `GET shop/return?order=` | Page de retour après le paiement |
 | `POST shop/webhooks/{provider}` | Appelée par PayPal ou Stripe |
 
@@ -153,12 +154,12 @@ Les routes suivantes demandent `Authorization: Bearer <token>`.
 
 | Route | Corps ou réponse |
 |---|---|
-| `GET votes` | `{ sites, rewards, monthVotes, … }` |
+| `GET votes` | `{ sites, rewards, monthVotes, streak, goal, podiumWaiting, now }` ([détail](14-votes-et-classements.md#les-récompenses)) |
 | `POST votes/start` | `{ accountId, site }` |
 | `POST votes/check` | `{ claimId }` |
 | `POST votes/{id}/open` | Ouvre un coffre |
 | `GET votes/history` | Les votes du joueur |
-| `GET lottery` | [Jeux & lots](14-votes-et-classements.md#jeux--lots), ou `{ open: false }` |
+| `GET lottery` | [Jeux & lots](jeux-et-lots.md#les-champs), ou `{ open: false }` |
 | `POST lottery/play` | `{ accountId, game, version }` → `{ tickets, turns, play }` |
 | `POST lottery/turns` | `{ accountId, tickets }` |
 | `POST lottery/draw` | `{ accountId, version }` |
@@ -166,6 +167,8 @@ Les routes suivantes demandent `Authorization: Bearer <token>`.
 | `GET lottery/history` | Les derniers lots du joueur et les cadeaux pris |
 | `GET ladders`, `GET ladders/{id}` | Classements |
 | `GET ladders/votes?period=current\|previous` | Meilleurs votants |
+
+Les erreurs de Jeux & lots sont sur [sa page](jeux-et-lots.md#les-champs).
 
 ## PC du créateur
 
@@ -175,6 +178,9 @@ Facultatif : ces routes servent à « Mes serveurs » dans le launcher. Après l
 |---|---|
 | `POST devices/link` | `{ login, password, ticket, name, code }` → `{ key, device }` |
 | `GET devices/me`, `DELETE devices/{id}` | Voir et retirer les PC liés |
+| `GET devices/server` | La machine : `{ online, playersOnline, playersToday, downloadsToday, downloadsNow, machine, gateway }` |
+| `GET devices/server/cpu` | `{ cpu }`, en pour cent |
+| `GET devices/alerts`, `POST devices/alerts` | Les alertes : `{ alerts: [{ kind, on, threshold }] }` |
 | `GET devices/game/systems`, `POST devices/game/systems` | Systèmes du jeu |
 | `GET devices/source/files` | Ce que le Gateway a déjà, en gzip |
 | `POST devices/source/plan` | `{ files }` → `{ missing }` : ce qu'il faut envoyer |

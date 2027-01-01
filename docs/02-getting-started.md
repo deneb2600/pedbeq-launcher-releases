@@ -26,7 +26,7 @@ The examples also need [Node.js](https://nodejs.org) 22 or later. Your real Gate
 | 8 | Fill the page | [07](07-content.md) | Images and news are displayed |
 | 9 | Test, then submit the game | [15](15-testing.md), [16](16-publishing.md) | The game is in **Discover** |
 
-The shop and the votes are optional. Add them once the rest is stable.
+The [shop](13-shop.md), the [votes](14-votes-and-leaderboards.md) and [Games & prizes](games-and-prizes.md) are optional. Add them once the rest is stable.
 
 ## Which client should you choose?
 

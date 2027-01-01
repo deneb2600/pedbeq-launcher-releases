@@ -35,6 +35,42 @@ sequenceDiagram
 
 Un vote passe par `started`, puis `confirmed` et `final`. Il peut aussi finir en `expired` ou `cancelled`.
 
+`votes/start` rend un vote : `{ id, site, siteName, code, codeExpiresAt, votePage, status, gifts, … }`. Si le site demande un code (`usesCode`), le launcher le copie pour le joueur avant d'ouvrir `votePage`.
+
+### Les récompenses
+
+`GET votes` remplit toute la page :
+
+```json
+{
+  "sites": [{ "id": "mon-site", "name": "Mon site de vote", "votePage": "https://…", "usesCode": false, "intervalSeconds": 5400, "nextAt": 0, "pending": null }],
+  "rewards": [
+    { "kind": "fixed", "rarity": "common", "quantity": 1, "chance": 100, "item": { "gid": 0, "name": "Ticket", "iconId": 0, "gives": "tickets" } },
+    { "kind": "chest", "rarity": "rare", "quantity": 5, "chance": 20, "item": { "gid": 1001, "name": "Potion", "iconId": 1001 } },
+    { "kind": "streak", "goal": 7, "rarity": "epic", "quantity": 1, "chance": 100, "item": { "gid": 2002, "name": "Chapeau", "iconId": 2002 } }
+  ],
+  "monthVotes": 12,
+  "streak": { "days": 5, "shields": 1, "today": false, "maxShields": 3, "shieldEvery": 7 },
+  "goal": { "total": 812, "minVotes": 3 },
+  "podiumWaiting": 0, "now": 1798800000
+}
+```
+
+| `kind` | Quand le joueur la reçoit |
+|---|---|
+| `fixed` | À chaque vote |
+| `daily` | Au premier vote du jour |
+| `chest` | Dans le coffre, selon `chance` en pour cent |
+| `streak` | Après `goal` jours de suite. Un bouclier (`shields`) remplace un jour raté |
+| `goal` | Avec un vote, quand tous les joueurs ont fait `goal` votes ce mois, et lui au moins `minVotes` |
+| `podium` | Avec son premier vote du mois suivant, s'il a fini à la place `goal`. D'ici là, `podiumWaiting` donne sa place |
+
+- `rarity` donne la couleur : `common`, `rare`, `epic` ou `legendary`.
+- `item.gives` vaut `tickets` pour des tickets de [Jeux & lots](jeux-et-lots.md) : le launcher dessine leur image.
+- Un coffre peut porter `state` : `hidden` (contenu encore secret), `waiting` (gagné, à ouvrir) ou `found` (déjà ouvert). Avec `waiting`, `claims` liste les votes concernés : le joueur ouvre le coffre par `POST votes/{id}/open`.
+- `multiVote: true` sur un site laisse le bouton **Voter** pendant le compte à rebours.
+- `nextAt` et `now` sont en secondes. Le compte à rebours suit l'heure de ton serveur.
+
 ### Les règles qui évitent les problèmes
 
 - **C'est ton serveur qui interroge le site de vote.** Ne crois jamais le launcher sur parole : un message « j'ai voté » se fabrique.
@@ -45,47 +81,9 @@ Un vote passe par `started`, puis `confirmed` et `final`. Il peut aussi finir en
 
 ## Jeux & lots
 
-Un onglet où les joueurs dépensent les tickets gagnés en votant : une roue (`wheel`), un ticket à gratter (`scratch`), un jackpot (`slots`) et un grand tirage chaque semaine. Il apparaît seulement quand `GET lottery` répond `open: true` ; `404` ou `{ "open": false }` le cache.
+Les tickets gagnés en votant se dépensent dans un onglet à part : une roue, un ticket à gratter, un jackpot et un grand tirage chaque semaine.
 
-| Route | Rôle |
-|---|---|
-| `GET lottery` | Les jeux, les lots et leurs chances, les tickets du joueur |
-| `POST lottery/play` | `{ accountId, game, version }` : joue un tour |
-| `POST lottery/turns` | `{ accountId, tickets }` : échange des tickets contre des tours de jackpot |
-| `POST lottery/draw` | `{ accountId, version }` : met un ticket dans le grand tirage |
-| `POST lottery/gift` | `{ accountId, giftId }` : prend des tickets offerts |
-| `GET lottery/history` | Les 50 derniers lots du joueur, et les cadeaux pris (le launcher les montre dans le profil, « Mes gains ») |
-
-`GET lottery` rend :
-
-```json
-{
-  "open": true, "title": "Jeux & lots", "lead": "…", "image": "", "logo": "",
-  "tickets": 3, "turns": 0, "ticketsPerVote": 1,
-  "packs": [{ "tickets": 1, "turns": 2 }, { "tickets": 5, "turns": 11 }],
-  "games": [{
-    "id": "wheel", "version": "a1b2c3",
-    "lines": [
-      { "kind": "prize", "prize": { "id": 7, "name": "Potion", "image": "/gateway/v1/assets/<sha256>", "big": false }, "chance": 12.5, "soldOut": false },
-      { "kind": "nothing", "prize": null, "chance": 87.5, "soldOut": false }
-    ]
-  }],
-  "draw": { "version": "2026-12-28", "at": 1799002800, "prize": { "id": 9, "name": "…", "image": "", "big": true }, "next": null, "mine": 2, "max": 10, "winners": [] },
-  "gift": null, "now": 1798800000
-}
-```
-
-- `kind` : `prize` (un lot), `gift` (un ticket ou un tour offert) ou `nothing`.
-- `chance` est en **pour cent**. Le launcher dessine chaque part de la roue avec ce nombre : donne les vraies chances.
-- `version` change quand les chances changent. Si celle du joueur est ancienne, réponds `409` avec `lottery-changed` : il ne joue jamais sur des chances qu'il n'a pas vues.
-- Les `POST` rendent `{ tickets, turns, play }`. `play` contient `{ id, game, at, kind, prize, delivered }`, ou `null` s'il n'y a pas eu de tour.
-
-Les règles à garder :
-
-- **Ton serveur tire le résultat**, puis le launcher joue l'animation qui y mène. L'inverse se triche.
-- **Retire le ticket et enregistre le tour dans la même transaction**, sinon une panne perd un ticket ou donne un lot gratuit.
-- **Livre le lot comme un achat**, avec une [référence unique](13-boutique.md#donner-lobjet-une-seule-fois). Livraison impossible ? Garde le lot, réponds `delivered: false` et réessaie.
-- **Un ticket ne se vend pas.** Il vient des votes ou d'un cadeau : payer pour un tirage au hasard est un jeu d'argent, réglementé dans beaucoup de pays.
+[La page Jeux & lots](jeux-et-lots.md) explique comment l'ouvrir, avec un exemple complet, les lots, les chances et les règles à garder.
 
 ## Classements
 
@@ -108,4 +106,4 @@ Conseils :
 ---
 
 <!-- nav -->
-[← 13 · La boutique](13-boutique.md) · [Sommaire](../../README.fr.md#sommaire) · [15 · Tester avant de publier →](15-tester.md)
+[← 13 · La boutique](13-boutique.md) · [Sommaire](../../README.fr.md#sommaire) · [Jeux & lots →](jeux-et-lots.md)

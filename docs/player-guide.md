@@ -6,8 +6,11 @@ Installing the launcher, creating your account, choosing the right quality, and 
 
 - [Install the launcher](#install-the-launcher)
 - [Your Pedbeq account](#your-pedbeq-account)
-- [The festive village](#the-festive-village)
-- [Shop, votes and Games & prizes](#shop-votes-and-games--prizes)
+- [Points, levels and badges](#points-levels-and-badges)
+- [Playing with several accounts](#playing-with-several-accounts)
+- [Shop](#shop)
+- [Vote & win](#vote--win)
+- [Games & prizes](#games--prizes)
 - [Graphics quality and settings](#graphics-quality-and-settings)
 - [Privacy and reporting](#privacy-and-reporting)
 - [Questions and problems](#questions-and-problems)
@@ -131,65 +134,108 @@ Game accounts have their own two-step verification: [see the presentation page](
 - If you created a game that is still listed, withdraw it first.
 - **Your game accounts are not deleted**: they belong to each server. Delete them first from each game's **Accounts** tab, while you can still sign in.
 
-## The festive village
+## Points, levels and badges
 
-During the festivities, a village fills the top of the Pedbeq page. Each house is an online player: 100 at most, chosen by their place in the points leaderboard. The best ranked live near the bridge, and yours is always there.
+Your Pedbeq account earns points, the same for every server:
 
-<img src="../images/launcher-village.webp" alt="The festive village, with a player's card" width="900">
+- by opening Pedbeq each day;
+- by playing;
+- by talking in the chat;
+- by voting for Pedbeq;
+- by inviting a player, once they reach level 2.
 
-| What you see | What it means |
-|---|---|
-| A cabin, a house, a manor or a castle | The player's Pedbeq level: the higher it is, the bigger the house |
-| The chimney smokes | They are playing |
-| The windows are dark | They are away |
-| The colour of the roof | The colour of their nickname |
-| A gold, silver or bronze flag | The three best ranked among the online players |
-| A lantern rises into the sky | A player has just arrived |
+**Profile → My points** shows how much each one gives, and the daily limit when there is one. Points raise your level and your place in the leaderboard. They can also be spent on **cosmetics** for your profile: spending does not lower your level.
 
-Move the mouse over a house to see the player's level, rank and game. Click to open their card.
+**Badges** reward what you do. **My badges** says how to get the ones you are missing.
 
-The scenery follows the year:
+During the festivities, a small village decorates the Pedbeq page: each house is an online player. A button hides it.
 
-| Period | Scenery |
-|---|---|
-| 1 to 30 December | Christmas |
-| 31 December to 10 January | New Year |
-| 11 January to the end of February | Winter |
-| From 8 days before Easter to 7 days after | Easter |
-| 18 October to 2 November | Halloween |
+## Playing with several accounts
 
-One button hides the village, another shows it again. With the **Offline** status, others do not see your house.
+Start a second account from the **Accounts** tab: it opens in a new tab of the same window. You can put two tabs side by side, or move one out into its own window.
 
-## Shop, votes and Games & prizes
+Each server sets how many accounts can be open at the same time. If you reach that number, close one account before opening another.
 
-Each server chooses what it opens: a missing tab is not a problem with your launcher.
+## Shop
 
-### The shop
+Each server chooses what it opens: if the **Shop**, **Vote & win** or **Games & prizes** tab is missing, it is not a problem with your launcher.
 
 - **Search**: type a name in the search bar, above the categories. Only the matching products are shown. A server can remove this bar.
 - **A product**: click it to see what it contains before paying.
+- **Two prices**: some products can be paid with money or with the game's currency. You choose when buying.
+- **Paying**: depending on the server, by bank card, Google Pay, Apple Pay or PayPal. The payment opens in your browser, then the launcher updates by itself.
 - **A colour badge**: the item takes your character's colours.
 
-### Vote & win
+Your orders are in **Profile → My purchases**.
 
-Vote, then come back to the launcher: your vote is checked and the reward goes to the game account you picked. A countdown tells you when you can vote again.
+## Vote & win
 
-### Games & prizes
+1. Pick the game account that receives the reward.
+2. Click **Vote**: the vote site opens in your browser. If it asks for a code, it is already copied: paste it.
+3. Come back to the launcher. Your vote is checked and the reward goes to your account.
 
-You play with **tickets**, earned by voting for that server. First pick the game account that receives the prizes.
+A countdown tells you when you can vote again. Depending on the server, you also find:
 
-| Game | How it works |
+| | What it is |
 |---|---|
-| **The wheel** | 1 ticket a spin. Each slice is as wide as its real chance |
-| **Scratch card** | 1 ticket. Three matching pictures: you win the prize |
-| **Jackpot** | 1 ticket gives 2 turns, 5 tickets give 11, 10 tickets give 23. Three matching pictures on the golden line: you win |
-| **Grand draw** | One prize and a single winner every week. The more tickets you put in, the better your chances, up to the limit shown |
+| **Surprise chest** | A reward drawn at random, to open after your vote |
+| **Streak** | Voting several days in a row gives extra rewards. A **shield** saves your streak if you miss a day |
+| **Server goal** | Every player's votes add up: each step rewards those who voted enough, with their next vote |
+| **Podium of the month** | The month's best voters win a prize, given with their first vote of the next month |
 
-The result is drawn by the game's server, not by your PC. The prizes and their chances are chosen by its team.
+## Games & prizes
+
+Four games where you spend **tickets** to win prizes in the game.
+
+<img src="../images/launcher-lottery.webp" alt="The Games & prizes tab: the wheel, the prizes and their chances" width="900">
+
+### How to play
+
+1. **Earn tickets** by voting for that server. The **Vote** button at the top says how many a vote gives.
+2. **Pick the game account** that receives the prizes.
+3. **Pick a game** and look at **The prizes**: each one is listed with its chance.
+4. **Play.** Your prize goes straight to the account you picked.
+
+| Game | Cost | How to win |
+|---|---|---|
+| **The wheel** | 1 ticket | Click the centre. Each slice is as wide as its real chance |
+| **Scratch card** | 1 ticket | Scratch with the mouse, or click **Scratch it all**. Three matching pictures: you win that prize |
+| **Jackpot** | 1 turn | Trade tickets for turns, then pull the lever. Three matching pictures on the golden line: you win |
+| **Grand draw** | 1 ticket per chance | One prize and a single winner every week. Put several tickets in to raise your chances, up to the limit shown |
+
+The more jackpot turns you take at once, the more you get: on Arcana, 1 ticket gives 2, 5 tickets give 11 and 10 tickets give 23.
+
+### What you may see
+
+| On screen | What it means |
+|---|---|
+| **1 free ticket**, **1 free turn** | No prize, but you get back what you played |
+| **No prize** | No luck this time |
+| **Sold out** | This prize has been won enough for now. It may come back |
+| A gift at the top of the tab | The server's team offers you tickets. It can be taken once |
+| "Your prize is kept" | The game server is not answering. Your prize will arrive by itself, you have nothing to do |
+
+### Finding your winnings
+
+**Profile → My winnings** keeps your prizes, your gifts and your vote rewards. **Delivered**: it is on your game account. **Waiting**: it is on its way.
+
+### Common questions
+
+**Does my PC or the way I play change the result?** No. The server draws the result before the animation. Pulling the lever harder or clicking at the right moment changes nothing.
+
+**I have not won for a long time, do my chances go up?** No. Each turn is independent, and 1% does not mean "one prize every 100 turns".
+
+**Can I buy tickets?** No, they are earned by voting or received as a gift.
+
+**Do my tickets work on another server?** No, each server has its own. They belong to your Pedbeq account: all your game accounts on that server share them.
+
+**I won the grand draw, what should I do?** Nothing: the prize goes to the account you picked when you put your tickets in.
+
+**My prize is not arriving.** Look at **My winnings**. If it says **Delivered** but you cannot find it, contact that server's team with the name of the prize and the time.
 
 ### Red dots
 
-A red dot shows what is new or waiting for you, such as a vote you can cast.
+A red dot shows what is new or waiting for you, such as a vote you can cast or a gift.
 
 ## Graphics quality and settings
 
@@ -262,7 +308,7 @@ For a problem **inside** a game (cheating, insults, lost item), contact that ser
 
 **The game is slow.** Choose a lower quality for that game, and check which graphics card it uses.
 
-**The game is offline.** Its server is stopped or under maintenance. Look at the game's news or its Discord.
+**The game is offline or under maintenance.** Its team stopped it or is working on it: you can play once it is back. Look at the game's news or its Discord.
 
 **I paid but received nothing.** Look at **Profile → My purchases**. The money goes to the game's creator, not to Pedbeq: contact that server's team with the date and the name of the item.
 

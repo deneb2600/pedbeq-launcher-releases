@@ -46,6 +46,29 @@ sequenceDiagram
 
 <img src="../../images/gateway-shop.webp" alt="Les articles dans le manager" width="900">
 
+### Ce qui est facultatif
+
+| Champ d'un article | À quoi il sert |
+|---|---|
+| `gallery` | D'autres images pour la page de l'article |
+| `notice` | Le texte de l'encadré « Offre spéciale » |
+| `originalPrice`, `endsAt` | Le prix avant la promotion, et sa fin en secondes |
+| `second` | Un deuxième prix, de l'autre sorte : `{ paymentKind, provider, currency, priceMinor, token, tokenQuantity, ways }` |
+| `ways` | Les moyens de payer : `[{ id, name, method }]`, celui par défaut en premier |
+| `token.onAccount` | `true` : la monnaie est sur le compte, pas besoin de choisir un personnage |
+
+**Deux prix.** Avec `second`, le joueur choisit entre l'argent et la monnaie du jeu. Son choix arrive dans `pay` : `money` ou `game`.
+
+**Plusieurs moyens de paiement.** Avec au moins deux `ways`, le joueur choisit après **Acheter**. `method` donne l'icône : `card`, `google-pay`, `apple-pay`, `paypal` ou `crypto`. L'`id` est à toi, par exemple `stripe:google-pay` : il revient dans `provider`. Vérifie qu'il fait partie de ceux que tu proposes.
+
+**Les catégories** : `{ id, parentId, name, description, image, sortOrder }`. `parentId: 0` est une catégorie principale ; un autre nombre en fait une sous-catégorie.
+
+**Les bannières** : `{ id, placement, categoryId, title, description, image, thumbnail, targetKind, targetId }`.
+
+- `placement` : `carousel` (elles défilent) ou `banner` (seule) ;
+- `categoryId` : où la montrer, `0` pour l'accueil de la boutique ;
+- `targetKind` : ce que le clic ouvre, `article`, `category` ou rien, avec son numéro dans `targetId`.
+
 ### La recherche
 
 Le launcher reçoit tout le catalogue en une fois, l'affiche petit à petit pendant que le joueur descend, et cherche lui-même dans les noms. Tu n'as pas de route de recherche à écrire. La barre est affichée par défaut ; réponds `"search": false` pour la cacher, par exemple si ta boutique a peu d'articles.
@@ -71,6 +94,8 @@ stateDiagram-v2
 Dans le JSON, les noms ont un tiret : `delivery-failed`, `charged-back`, et aussi `partially-refunded`. Une commande contient `orderId`, `productId`, `productName`, `gameAccountId`, `characterName`, `paymentKind`, `method`, `amountMinor`, `currency`, `tokenGid`, `tokenQuantity`, `status`, `checkoutUrl`, `error`, `createdAt` et `updatedAt`.
 
 Règle importante : **le launcher envoie un numéro d'article, jamais un prix.** Le prix se lit dans ta base.
+
+**Un achat commencé dans le jeu.** Si ton jeu ouvre le paiement par le Zaap (`payCart`), le launcher demande `GET shop/game-carts/{cartId}`. Réponds `{ productId, accountId }`, seulement au joueur à qui est ce compte : il paie alors dans le launcher.
 
 ## Le webhook
 

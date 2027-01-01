@@ -43,12 +43,6 @@ Salons par langue, messages privés, amis, mentions, GIF et notifications. Le ch
 
 <img src="images/launcher-discover.webp" alt="La page Découvrir avec plusieurs serveurs" width="900">
 
-### Un village pour les fêtes
-
-À Noël, au Nouvel An, en hiver, à Pâques et à Halloween, un village occupe le haut de la page Pedbeq. Chaque maison est un joueur en ligne : elle grandit avec son niveau, et sa cheminée fume quand il joue. [Tout est expliqué dans le guide du joueur](docs/fr/guide-du-joueur.md#le-village-des-fêtes).
-
-<img src="images/launcher-village.webp" alt="Le village des fêtes, en haut de la page Pedbeq" width="900">
-
 ### Une page complète pour chaque jeu
 
 | Comptes de jeu | Boutique |
@@ -59,7 +53,23 @@ Salons par langue, messages privés, amis, mentions, GIF et notifications. Le ch
 | **Aide, documentation et FAQ** | **Profil, niveaux et badges** |
 | <img src="images/launcher-help.webp" alt="La page d'aide d'un jeu"> | <img src="images/launcher-profile.webp" alt="Le profil d'un joueur"> |
 
-Un serveur peut aussi ouvrir **Jeux & lots** : une roue, un ticket à gratter, un jackpot et un grand tirage chaque semaine, avec des tickets gagnés en votant.
+### Jeux & lots : des tickets en votant, des lots en jeu
+
+Voter rapporte des tickets. Le joueur les dépense dans quatre jeux, et le lot arrive sur son compte de jeu.
+
+<img src="images/launcher-lottery.webp" alt="L'onglet Jeux & lots : la roue, les lots et leurs chances" width="900">
+
+| Jeu | Le principe |
+|---|---|
+| **La roue** | Chaque part a la taille de la vraie chance |
+| **Grattage** | Trois images pareilles sous la couche à gratter : gagné |
+| **Jackpot** | Trois images pareilles sur la ligne dorée : gagné |
+| **Grand tirage** | Un lot et un seul gagnant chaque semaine |
+
+- **Joueur** : tous les lots et leurs chances sont affichés avant de jouer. [Comment jouer](docs/fr/guide-du-joueur.md#jeux--lots).
+- **Créateur** : tu choisis les jeux, les lots et les chances, et ton serveur tire le résultat. [Ouvrir Jeux & lots sur ton serveur](docs/fr/jeux-et-lots.md), avec un exemple complet.
+
+Chaque serveur décide d'ouvrir cet onglet ou non.
 
 ### La double authentification pour chaque compte de jeu
 
@@ -107,7 +117,7 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 
 | Page | Ce que tu y trouves |
 |---|---|
-| [Guide du joueur](docs/fr/guide-du-joueur.md) | Installation, compte Pedbeq, village des fêtes, boutique, votes et tickets, qualité graphique, vie privée, questions |
+| [Guide du joueur](docs/fr/guide-du-joueur.md) | Installation, compte Pedbeq, points, boutique, votes, Jeux & lots, qualité graphique, vie privée, questions |
 
 ### 1. Comprendre et préparer
 
@@ -141,7 +151,8 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 | Page | Ce que tu y trouves |
 |---|---|
 | [13 · La boutique](docs/fr/13-boutique.md) | Catalogue, commandes, paiement, livraison |
-| [14 · Votes et classements](docs/fr/14-votes-et-classements.md) | Vote & gagne, Jeux & lots et classements |
+| [14 · Votes et classements](docs/fr/14-votes-et-classements.md) | Vote & gagne, récompenses et classements |
+| [Jeux & lots](docs/fr/jeux-et-lots.md) | Roue, grattage, jackpot et grand tirage : un exemple complet, les lots, les chances, les règles |
 | [15 · Tester avant de publier](docs/fr/15-tester.md) | Essais en local, puis par adresse |
 | [16 · Entrer dans l'annuaire](docs/fr/16-publier.md) | Proposer le jeu, états, liens de partage |
 

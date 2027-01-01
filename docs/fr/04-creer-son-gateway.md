@@ -21,6 +21,7 @@ Crée un dossier, puis copie chaque bloc dans le fichier indiqué sur sa premiè
 | `lancement.mjs`, `interne.mjs` | Lancement, Zaap et échange du jeton | [09](09-lancer-le-jeu.md) |
 | `release.mjs` | Fabriquer une version | [10](10-releases.md) |
 | `discord.mjs` | Facultatif : partager les actualités sur Discord | [07](07-contenu.md#partager-sur-discord) |
+| `lots.mjs` | Facultatif : la roue, le grattage, le jackpot et le grand tirage | [Jeux & lots](jeux-et-lots.md) |
 | `sauvegarde.sh` | Les sauvegardes automatiques | [17](17-securite.md#sauvegardes) |
 
 ## Les réglages

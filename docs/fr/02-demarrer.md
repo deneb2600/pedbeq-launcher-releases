@@ -26,7 +26,7 @@ Pour les exemples, il faut aussi [Node.js](https://nodejs.org) 22 ou plus récen
 | 8 | Remplir la page | [07](07-contenu.md) | Images et actualités s'affichent |
 | 9 | Tester, puis proposer le jeu | [15](15-tester.md), [16](16-publier.md) | Le jeu est dans **Découvrir** |
 
-La boutique et les votes sont facultatifs. Ajoute-les quand le reste est stable.
+La [boutique](13-boutique.md), les [votes](14-votes-et-classements.md) et [Jeux & lots](jeux-et-lots.md) sont facultatifs. Ajoute-les quand le reste est stable.
 
 ## Quel client choisir ?
 

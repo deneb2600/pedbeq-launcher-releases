@@ -35,6 +35,42 @@ sequenceDiagram
 
 A vote goes through `started`, then `confirmed` and `final`. It can also end as `expired` or `cancelled`.
 
+`votes/start` returns a vote: `{ id, site, siteName, code, codeExpiresAt, votePage, status, gifts, … }`. If the site asks for a code (`usesCode`), the launcher copies it for the player before opening `votePage`.
+
+### The rewards
+
+`GET votes` fills the whole page:
+
+```json
+{
+  "sites": [{ "id": "my-site", "name": "My vote site", "votePage": "https://…", "usesCode": false, "intervalSeconds": 5400, "nextAt": 0, "pending": null }],
+  "rewards": [
+    { "kind": "fixed", "rarity": "common", "quantity": 1, "chance": 100, "item": { "gid": 0, "name": "Ticket", "iconId": 0, "gives": "tickets" } },
+    { "kind": "chest", "rarity": "rare", "quantity": 5, "chance": 20, "item": { "gid": 1001, "name": "Potion", "iconId": 1001 } },
+    { "kind": "streak", "goal": 7, "rarity": "epic", "quantity": 1, "chance": 100, "item": { "gid": 2002, "name": "Hat", "iconId": 2002 } }
+  ],
+  "monthVotes": 12,
+  "streak": { "days": 5, "shields": 1, "today": false, "maxShields": 3, "shieldEvery": 7 },
+  "goal": { "total": 812, "minVotes": 3 },
+  "podiumWaiting": 0, "now": 1798800000
+}
+```
+
+| `kind` | When the player receives it |
+|---|---|
+| `fixed` | On every vote |
+| `daily` | On the first vote of the day |
+| `chest` | In the chest, according to `chance` in percent |
+| `streak` | After `goal` days in a row. A shield (`shields`) replaces a missed day |
+| `goal` | With a vote, once all players together made `goal` votes this month and they made at least `minVotes` |
+| `podium` | With their first vote of the next month, if they finished at place `goal`. Until then, `podiumWaiting` gives their place |
+
+- `rarity` gives the colour: `common`, `rare`, `epic` or `legendary`.
+- `item.gives` is `tickets` for [Games & prizes](games-and-prizes.md) tickets: the launcher draws their picture.
+- A chest may carry `state`: `hidden` (content still secret), `waiting` (won, to open) or `found` (already opened). With `waiting`, `claims` lists the votes concerned: the player opens the chest through `POST votes/{id}/open`.
+- `multiVote: true` on a site keeps the **Vote** button during the countdown.
+- `nextAt` and `now` are in seconds. The countdown follows your server's time.
+
 ### Rules that avoid problems
 
 - **Your server is the one that asks the vote site.** Never take the launcher's word for it: an "I voted" message can be forged.
@@ -45,47 +81,9 @@ A vote goes through `started`, then `confirmed` and `final`. It can also end as 
 
 ## Games & prizes
 
-A tab where players spend the tickets they earned by voting: a wheel (`wheel`), a scratch card (`scratch`), a jackpot (`slots`) and a grand draw every week. It appears only when `GET lottery` answers `open: true`; `404` or `{ "open": false }` hides it.
+Tickets earned by voting are spent in a tab of their own: a wheel, a scratch card, a jackpot and a grand draw every week.
 
-| Route | Role |
-|---|---|
-| `GET lottery` | The games, the prizes and their chances, the player's tickets |
-| `POST lottery/play` | `{ accountId, game, version }`: plays a turn |
-| `POST lottery/turns` | `{ accountId, tickets }`: trades tickets for jackpot turns |
-| `POST lottery/draw` | `{ accountId, version }`: puts a ticket in the grand draw |
-| `POST lottery/gift` | `{ accountId, giftId }`: takes tickets offered as a gift |
-| `GET lottery/history` | The player's last 50 prizes, and the gifts taken (the launcher shows them in the profile, "My winnings") |
-
-`GET lottery` returns:
-
-```json
-{
-  "open": true, "title": "Games & prizes", "lead": "…", "image": "", "logo": "",
-  "tickets": 3, "turns": 0, "ticketsPerVote": 1,
-  "packs": [{ "tickets": 1, "turns": 2 }, { "tickets": 5, "turns": 11 }],
-  "games": [{
-    "id": "wheel", "version": "a1b2c3",
-    "lines": [
-      { "kind": "prize", "prize": { "id": 7, "name": "Potion", "image": "/gateway/v1/assets/<sha256>", "big": false }, "chance": 12.5, "soldOut": false },
-      { "kind": "nothing", "prize": null, "chance": 87.5, "soldOut": false }
-    ]
-  }],
-  "draw": { "version": "2026-12-28", "at": 1799002800, "prize": { "id": 9, "name": "…", "image": "", "big": true }, "next": null, "mine": 2, "max": 10, "winners": [] },
-  "gift": null, "now": 1798800000
-}
-```
-
-- `kind`: `prize`, `gift` (a free ticket or turn) or `nothing`.
-- `chance` is in **percent**. The launcher draws each slice of the wheel from this number: give the real chances.
-- `version` changes when the chances change. If the player's is out of date, answer `409` with `lottery-changed`: nobody plays on chances they have not seen.
-- The `POST` routes return `{ tickets, turns, play }`. `play` contains `{ id, game, at, kind, prize, delivered }`, or `null` when no turn was played.
-
-Rules to keep:
-
-- **Your server draws the result**, then the launcher plays the animation that leads to it. The other way round can be cheated.
-- **Take the ticket and record the turn in the same transaction**, otherwise a failure loses a ticket or gives a free prize.
-- **Deliver the prize like a purchase**, with a [unique reference](13-shop.md#giving-the-item-only-once). Delivery impossible? Keep the prize, answer `delivered: false` and try again.
-- **A ticket is not for sale.** It comes from votes or a gift: paying for a random draw is gambling, which many countries regulate.
+[The Games & prizes page](games-and-prizes.md) explains how to open it, with a complete example, the prizes, the chances and the rules to keep.
 
 ## Leaderboards
 
@@ -108,4 +106,4 @@ Advice:
 ---
 
 <!-- nav -->
-[← 13 · The shop](13-shop.md) · [Contents](../README.md#table-of-contents) · [15 · Testing before you publish →](15-testing.md)
+[← 13 · The shop](13-shop.md) · [Contents](../README.md#table-of-contents) · [Games & prizes →](games-and-prizes.md)

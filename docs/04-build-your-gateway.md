@@ -21,6 +21,7 @@ Create a folder, then copy each block into the file named on its first line.
 | `launch.mjs`, `internal.mjs` | Launch, Zaap and token exchange | [09](09-launching-the-game.md) |
 | `release.mjs` | Building a version | [10](10-releases.md) |
 | `discord.mjs` | Optional: sharing news on Discord | [07](07-content.md#sharing-on-discord) |
+| `lottery.mjs` | Optional: the wheel, the scratch card, the jackpot and the grand draw | [Games & prizes](games-and-prizes.md) |
 | `backup.sh` | Automatic backups | [17](17-security.md#backups) |
 
 ## The settings

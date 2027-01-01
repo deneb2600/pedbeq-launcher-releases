@@ -46,6 +46,29 @@ sequenceDiagram
 
 <img src="../images/gateway-shop.webp" alt="The products in the manager" width="900">
 
+### What is optional
+
+| Field of a product | What it is for |
+|---|---|
+| `gallery` | More images for the product's page |
+| `notice` | The text of the "Special offer" box |
+| `originalPrice`, `endsAt` | The price before the sale, and its end in seconds |
+| `second` | A second price, of the other kind: `{ paymentKind, provider, currency, priceMinor, token, tokenQuantity, ways }` |
+| `ways` | The ways to pay: `[{ id, name, method }]`, the default one first |
+| `token.onAccount` | `true`: the currency is on the account, no character to choose |
+
+**Two prices.** With `second`, the player chooses between money and the game's currency. Their choice arrives in `pay`: `money` or `game`.
+
+**Several ways to pay.** With at least two `ways`, the player chooses after **Buy**. `method` gives the icon: `card`, `google-pay`, `apple-pay`, `paypal` or `crypto`. The `id` is yours, for example `stripe:google-pay`: it comes back in `provider`. Check that it is one of those you offer.
+
+**Categories**: `{ id, parentId, name, description, image, sortOrder }`. `parentId: 0` is a main category; another number makes it a subcategory.
+
+**Banners**: `{ id, placement, categoryId, title, description, image, thumbnail, targetKind, targetId }`.
+
+- `placement`: `carousel` (they scroll) or `banner` (alone);
+- `categoryId`: where to show it, `0` for the shop's home page;
+- `targetKind`: what a click opens, `article`, `category` or nothing, with its number in `targetId`.
+
 ### Search
 
 The launcher receives the whole catalogue at once, shows it bit by bit as the player scrolls down, and searches the names itself. You have no search route to write. The bar is shown by default; answer `"search": false` to hide it, for example if your shop has few products.
@@ -71,6 +94,8 @@ stateDiagram-v2
 In the JSON, the names have a hyphen: `delivery-failed`, `charged-back`, and also `partially-refunded`. An order contains `orderId`, `productId`, `productName`, `gameAccountId`, `characterName`, `paymentKind`, `method`, `amountMinor`, `currency`, `tokenGid`, `tokenQuantity`, `status`, `checkoutUrl`, `error`, `createdAt` and `updatedAt`.
 
 An important rule: **the launcher sends a product number, never a price.** The price is read from your database.
+
+**A purchase started in the game.** If your game opens the payment through Zaap (`payCart`), the launcher asks `GET shop/game-carts/{cartId}`. Answer `{ productId, accountId }`, only to the player who owns that account: they then pay in the launcher.
 
 ## The webhook
 
