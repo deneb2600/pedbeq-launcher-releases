@@ -26,7 +26,7 @@ sequenceDiagram
 
 ## The catalogue
 
-`GET shop/catalogue` returns `{ categories, products, banners }`. A product:
+`GET shop/catalogue` returns `{ categories, products, banners, search }`. A product:
 
 ```json
 {
@@ -41,9 +41,14 @@ sequenceDiagram
 - `priceMinor` is in **cents**: `499` = €4.99. Never use a decimal number for a price.
 - `paymentKind` is `money` (real money) or `game` (in-game currency, described by `token` and `tokenQuantity`).
 - `badge`: empty, `new`, `promo`, `limited`, `bestseller` or `exclusive`.
+- `deliveries[].item.multicolor`: `true` when the item takes the character's colours. The launcher shows it with a badge.
 - Always state clearly what the product contains, and the odds of each item if chance is involved.
 
 <img src="../images/gateway-shop.webp" alt="The products in the manager" width="900">
+
+### Search
+
+The launcher receives the whole catalogue at once, shows it bit by bit as the player scrolls down, and searches the names itself. You have no search route to write. The bar is shown by default; answer `"search": false` to hide it, for example if your shop has few products.
 
 ## The order
 

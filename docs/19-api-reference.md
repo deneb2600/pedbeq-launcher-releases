@@ -141,7 +141,7 @@ The following routes require `Authorization: Bearer <token>`.
 
 | Route | Body or answer |
 |---|---|
-| `GET shop/catalogue` | `{ categories, products, banners }` |
+| `GET shop/catalogue` | `{ categories, products, banners, search }` |
 | `GET shop/items/{id}` | An item's sheet: name, level, description, effects |
 | `GET shop/icons/{id}` | Its PNG image |
 | `POST shop/orders` | `{ productId, accountId, characterId, pay, provider }` → `{ order, error }` |
@@ -158,6 +158,12 @@ The following routes require `Authorization: Bearer <token>`.
 | `POST votes/check` | `{ claimId }` |
 | `POST votes/{id}/open` | Opens a chest |
 | `GET votes/history` | The player's votes |
+| `GET lottery` | [Games & prizes](14-votes-and-leaderboards.md#games--prizes), or `{ open: false }` |
+| `POST lottery/play` | `{ accountId, game, version }` → `{ tickets, turns, play }` |
+| `POST lottery/turns` | `{ accountId, tickets }` |
+| `POST lottery/draw` | `{ accountId, version }` |
+| `POST lottery/gift` | `{ accountId, giftId }` |
+| `GET lottery/history` | The player's latest prizes |
 | `GET ladders`, `GET ladders/{id}` | Leaderboards |
 | `GET ladders/votes?period=current\|previous` | Best voters |
 

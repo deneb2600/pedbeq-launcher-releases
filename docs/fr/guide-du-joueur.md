@@ -6,6 +6,8 @@ Installer le launcher, créer ton compte, choisir la bonne qualité, et quoi fai
 
 - [Installer le launcher](#installer-le-launcher)
 - [Ton compte Pedbeq](#ton-compte-pedbeq)
+- [Le village des fêtes](#le-village-des-fêtes)
+- [Boutique, votes et Jeux & lots](#boutique-votes-et-jeux--lots)
 - [Qualité graphique et réglages](#qualité-graphique-et-réglages)
 - [Vie privée et signalements](#vie-privée-et-signalements)
 - [Questions et problèmes](#questions-et-problèmes)
@@ -129,6 +131,66 @@ Les comptes de jeu ont leur propre double authentification : [voir la page de pr
 - Si tu as créé un jeu encore publié, retire-le d'abord.
 - **Tes comptes de jeu ne sont pas supprimés** : ils sont chez chaque serveur. Supprime-les avant, dans l'onglet **Comptes** de chaque jeu, tant que tu peux encore entrer.
 
+## Le village des fêtes
+
+Pendant les fêtes, un village occupe le haut de la page Pedbeq. Chaque maison est un joueur en ligne : 100 au plus, choisis par leur place au classement des points. Les mieux classés habitent près du pont, et la tienne est toujours là.
+
+<img src="../../images/launcher-village.webp" alt="Le village des fêtes, avec la carte d'un joueur" width="900">
+
+| Ce que tu vois | Ce que ça veut dire |
+|---|---|
+| Une cabane, une maison, un manoir ou un château | Le niveau Pedbeq du joueur : plus il monte, plus sa maison est grande |
+| La cheminée fume | Il est en train de jouer |
+| Les fenêtres sont sombres | Il est absent |
+| La couleur du toit | La couleur de son pseudo |
+| Un drapeau or, argent ou bronze | Les trois mieux classés parmi les joueurs en ligne |
+| Une lanterne monte dans le ciel | Un joueur vient d'arriver |
+
+Passe la souris sur une maison pour voir le niveau du joueur, sa place et son jeu. Clique pour ouvrir sa carte.
+
+Le décor suit l'année :
+
+| Période | Décor |
+|---|---|
+| 1er au 30 décembre | Noël |
+| 31 décembre au 10 janvier | Nouvel An |
+| 11 janvier à fin février | Hiver |
+| De 8 jours avant Pâques à 7 jours après | Pâques |
+| 18 octobre au 2 novembre | Halloween |
+
+Un bouton cache le village, un autre le remontre. En statut **Hors ligne**, les autres ne voient pas ta maison.
+
+## Boutique, votes et Jeux & lots
+
+Chaque serveur choisit ce qu'il ouvre : un onglet absent n'est pas un problème de ton launcher.
+
+### La boutique
+
+- **Chercher** : tape un nom dans la barre de recherche, au-dessus des catégories. Seuls les articles trouvés s'affichent. Un serveur peut retirer cette barre.
+- **Un article** : clique dessus pour voir ce qu'il contient avant de payer.
+- **Un badge de couleurs** : l'objet prend les couleurs de ton personnage.
+
+### Vote & gagne
+
+Vote, puis reviens dans le launcher : ton vote est vérifié et la récompense part sur le compte de jeu choisi. Un compte à rebours dit quand tu peux revoter.
+
+### Jeux & lots
+
+Tu y joues avec des **tickets**, gagnés en votant pour ce serveur. Choisis d'abord le compte de jeu qui reçoit les lots.
+
+| Jeu | Comment ça marche |
+|---|---|
+| **La roue** | 1 ticket le tour. Chaque part a la taille de la vraie chance |
+| **Grattage** | 1 ticket. Trois images pareilles : tu gagnes le lot |
+| **Jackpot** | 1 ticket donne 2 tours, 5 tickets en donnent 11, 10 tickets en donnent 23. Trois images pareilles sur la ligne dorée : tu gagnes |
+| **Grand tirage** | Un lot et un seul gagnant par semaine. Plus tu mets de tickets, plus tu as de chances, jusqu'à la limite affichée |
+
+Le résultat est tiré par le serveur du jeu, pas par ton PC. Les lots et les chances sont choisis par son équipe.
+
+### Les points rouges
+
+Un point rouge montre ce qui est nouveau ou ce qui t'attend, par exemple un vote possible.
+
 ## Qualité graphique et réglages
 
 Au premier démarrage, le launcher regarde ton PC et te conseille une qualité.
@@ -161,7 +223,7 @@ D'autres réglages utiles :
 
 | Tu veux | Où |
 |---|---|
-| Apparaître hors ligne pour tes amis | **Profil → Paramètres → Social**, statut **Hors ligne** |
+| Apparaître hors ligne pour les autres | **Profil → Paramètres → Social**, statut **Hors ligne** |
 | Cacher tes jeux | Même page, **Masquer « Mes jeux » sur mon profil** |
 | Choisir ce que montre Discord | **Profil → Paramètres → Présence Discord** |
 | Ne plus voir de notification en jouant | **Profil → Paramètres → Notifications**, **Ne pas déranger pendant que je joue** |

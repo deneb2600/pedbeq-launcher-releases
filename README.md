@@ -43,6 +43,12 @@ Rooms by language, private messages, friends, mentions, GIFs and notifications. 
 
 <img src="images/launcher-discover.webp" alt="The Discover page with several servers" width="900">
 
+### A village for the festivities
+
+At Christmas, New Year, in winter, at Easter and Halloween, a village fills the top of the Pedbeq page. Each house is an online player: it grows with their level, and its chimney smokes while they play. [The player guide explains it all](docs/player-guide.md#the-festive-village).
+
+<img src="images/launcher-village.webp" alt="The festive village, at the top of the Pedbeq page" width="900">
+
 ### A complete page for each game
 
 | Game accounts | Shop |
@@ -52,6 +58,8 @@ Rooms by language, private messages, friends, mentions, GIFs and notifications. 
 | <img src="images/launcher-votes.webp" alt="The vote page and its rewards"> | <img src="images/launcher-ranking.webp" alt="The character leaderboard"> |
 | **Help, documentation and FAQ** | **Profile, levels and badges** |
 | <img src="images/launcher-help.webp" alt="A game's help page"> | <img src="images/launcher-profile.webp" alt="A player's profile"> |
+
+A server can also open **Games & prizes**: a wheel, a scratch card, a jackpot and a grand draw every week, played with tickets earned by voting.
 
 ### Two-step verification for each game account
 
@@ -99,7 +107,7 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 
 | Page | What you will find |
 |---|---|
-| [Player guide](docs/player-guide.md) | Installation, Pedbeq account, graphics quality, privacy, questions |
+| [Player guide](docs/player-guide.md) | Installation, Pedbeq account, festive village, shop, votes and tickets, graphics quality, privacy, questions |
 
 ### 1. Understand and prepare
 
@@ -133,7 +141,7 @@ The launcher downloads only the pieces that changed, resumes after a disconnecti
 | Page | What you will find |
 |---|---|
 | [13 · The shop](docs/13-shop.md) | Catalogue, orders, payment, delivery |
-| [14 · Votes and leaderboards](docs/14-votes-and-leaderboards.md) | Vote & win and leaderboards |
+| [14 · Votes and leaderboards](docs/14-votes-and-leaderboards.md) | Vote & win, Games & prizes and leaderboards |
 | [15 · Testing before you publish](docs/15-testing.md) | Local tests, then by address |
 | [16 · Joining the directory](docs/16-publishing.md) | Submitting the game, statuses, share links |
 

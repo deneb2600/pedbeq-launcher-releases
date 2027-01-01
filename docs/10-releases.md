@@ -90,6 +90,8 @@ With a Gateway that offers the `devices/` routes, everything happens in **My ser
 
 <img src="../images/creator-releases.webp" alt="The changes found before sending a version" width="900">
 
+If the connection drops while sending, the launcher tries again by itself and keeps what had already arrived.
+
 The Gateway manager shows the same versions and can publish them too.
 
 <img src="../images/gateway-releases.webp" alt="The client versions in the manager" width="900">

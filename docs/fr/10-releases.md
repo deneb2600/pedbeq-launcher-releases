@@ -90,6 +90,8 @@ Avec un Gateway qui propose les routes `devices/`, tout se fait dans **Mes serve
 
 <img src="../../images/creator-releases.webp" alt="Les changements trouvés avant l'envoi d'une version" width="900">
 
+Si la connexion coupe pendant l'envoi, le launcher réessaie tout seul et reprend ce qui était déjà arrivé.
+
 Le manager du Gateway montre les mêmes versions et permet aussi de les publier.
 
 <img src="../../images/gateway-releases.webp" alt="Les versions du client dans le manager" width="900">

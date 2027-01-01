@@ -6,6 +6,8 @@ Installing the launcher, creating your account, choosing the right quality, and 
 
 - [Install the launcher](#install-the-launcher)
 - [Your Pedbeq account](#your-pedbeq-account)
+- [The festive village](#the-festive-village)
+- [Shop, votes and Games & prizes](#shop-votes-and-games--prizes)
 - [Graphics quality and settings](#graphics-quality-and-settings)
 - [Privacy and reporting](#privacy-and-reporting)
 - [Questions and problems](#questions-and-problems)
@@ -129,6 +131,66 @@ Game accounts have their own two-step verification: [see the presentation page](
 - If you created a game that is still listed, withdraw it first.
 - **Your game accounts are not deleted**: they belong to each server. Delete them first from each game's **Accounts** tab, while you can still sign in.
 
+## The festive village
+
+During the festivities, a village fills the top of the Pedbeq page. Each house is an online player: 100 at most, chosen by their place in the points leaderboard. The best ranked live near the bridge, and yours is always there.
+
+<img src="../images/launcher-village.webp" alt="The festive village, with a player's card" width="900">
+
+| What you see | What it means |
+|---|---|
+| A cabin, a house, a manor or a castle | The player's Pedbeq level: the higher it is, the bigger the house |
+| The chimney smokes | They are playing |
+| The windows are dark | They are away |
+| The colour of the roof | The colour of their nickname |
+| A gold, silver or bronze flag | The three best ranked among the online players |
+| A lantern rises into the sky | A player has just arrived |
+
+Move the mouse over a house to see the player's level, rank and game. Click to open their card.
+
+The scenery follows the year:
+
+| Period | Scenery |
+|---|---|
+| 1 to 30 December | Christmas |
+| 31 December to 10 January | New Year |
+| 11 January to the end of February | Winter |
+| From 8 days before Easter to 7 days after | Easter |
+| 18 October to 2 November | Halloween |
+
+One button hides the village, another shows it again. With the **Offline** status, others do not see your house.
+
+## Shop, votes and Games & prizes
+
+Each server chooses what it opens: a missing tab is not a problem with your launcher.
+
+### The shop
+
+- **Search**: type a name in the search bar, above the categories. Only the matching products are shown. A server can remove this bar.
+- **A product**: click it to see what it contains before paying.
+- **A colour badge**: the item takes your character's colours.
+
+### Vote & win
+
+Vote, then come back to the launcher: your vote is checked and the reward goes to the game account you picked. A countdown tells you when you can vote again.
+
+### Games & prizes
+
+You play with **tickets**, earned by voting for that server. First pick the game account that receives the prizes.
+
+| Game | How it works |
+|---|---|
+| **The wheel** | 1 ticket a spin. Each slice is as wide as its real chance |
+| **Scratch card** | 1 ticket. Three matching pictures: you win the prize |
+| **Jackpot** | 1 ticket gives 2 turns, 5 tickets give 11, 10 tickets give 23. Three matching pictures on the golden line: you win |
+| **Grand draw** | One prize and a single winner every week. The more tickets you put in, the better your chances, up to the limit shown |
+
+The result is drawn by the game's server, not by your PC. The prizes and their chances are chosen by its team.
+
+### Red dots
+
+A red dot shows what is new or waiting for you, such as a vote you can cast.
+
 ## Graphics quality and settings
 
 At the first start, the launcher looks at your PC and recommends a quality.
@@ -161,7 +223,7 @@ Other useful settings:
 
 | You want to | Where |
 |---|---|
-| Appear offline to your friends | **Profile → Settings → Social**, status **Offline** |
+| Appear offline to others | **Profile → Settings → Social**, status **Offline** |
 | Hide your games | Same page, **Hide "My games" on my profile** |
 | Choose what Discord shows | **Profile → Settings → Discord presence** |
 | Stop pop-ups while playing | **Profile → Settings → Notifications**, **Do not disturb while I play** |

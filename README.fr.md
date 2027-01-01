@@ -43,6 +43,12 @@ Salons par langue, messages privés, amis, mentions, GIF et notifications. Le ch
 
 <img src="images/launcher-discover.webp" alt="La page Découvrir avec plusieurs serveurs" width="900">
 
+### Un village pour les fêtes
+
+À Noël, au Nouvel An, en hiver, à Pâques et à Halloween, un village occupe le haut de la page Pedbeq. Chaque maison est un joueur en ligne : elle grandit avec son niveau, et sa cheminée fume quand il joue. [Tout est expliqué dans le guide du joueur](docs/fr/guide-du-joueur.md#le-village-des-fêtes).
+
+<img src="images/launcher-village.webp" alt="Le village des fêtes, en haut de la page Pedbeq" width="900">
+
 ### Une page complète pour chaque jeu
 
 | Comptes de jeu | Boutique |
@@ -52,6 +58,8 @@ Salons par langue, messages privés, amis, mentions, GIF et notifications. Le ch
 | <img src="images/launcher-votes.webp" alt="La page de vote et ses récompenses"> | <img src="images/launcher-ranking.webp" alt="Le classement des personnages"> |
 | **Aide, documentation et FAQ** | **Profil, niveaux et badges** |
 | <img src="images/launcher-help.webp" alt="La page d'aide d'un jeu"> | <img src="images/launcher-profile.webp" alt="Le profil d'un joueur"> |
+
+Un serveur peut aussi ouvrir **Jeux & lots** : une roue, un ticket à gratter, un jackpot et un grand tirage chaque semaine, avec des tickets gagnés en votant.
 
 ### La double authentification pour chaque compte de jeu
 
@@ -99,7 +107,7 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 
 | Page | Ce que tu y trouves |
 |---|---|
-| [Guide du joueur](docs/fr/guide-du-joueur.md) | Installation, compte Pedbeq, qualité graphique, vie privée, questions |
+| [Guide du joueur](docs/fr/guide-du-joueur.md) | Installation, compte Pedbeq, village des fêtes, boutique, votes et tickets, qualité graphique, vie privée, questions |
 
 ### 1. Comprendre et préparer
 
@@ -133,7 +141,7 @@ Le launcher télécharge seulement les morceaux qui ont changé, reprend après 
 | Page | Ce que tu y trouves |
 |---|---|
 | [13 · La boutique](docs/fr/13-boutique.md) | Catalogue, commandes, paiement, livraison |
-| [14 · Votes et classements](docs/fr/14-votes-et-classements.md) | Vote & gagne et classements |
+| [14 · Votes et classements](docs/fr/14-votes-et-classements.md) | Vote & gagne, Jeux & lots et classements |
 | [15 · Tester avant de publier](docs/fr/15-tester.md) | Essais en local, puis par adresse |
 | [16 · Entrer dans l'annuaire](docs/fr/16-publier.md) | Proposer le jeu, états, liens de partage |
 
