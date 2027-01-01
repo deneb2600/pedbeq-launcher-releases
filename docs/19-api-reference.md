@@ -163,7 +163,7 @@ The following routes require `Authorization: Bearer <token>`.
 | `POST lottery/turns` | `{ accountId, tickets }` |
 | `POST lottery/draw` | `{ accountId, version }` |
 | `POST lottery/gift` | `{ accountId, giftId }` |
-| `GET lottery/history` | The player's latest prizes |
+| `GET lottery/history` | The player's latest prizes and gifts taken |
 | `GET ladders`, `GET ladders/{id}` | Leaderboards |
 | `GET ladders/votes?period=current\|previous` | Best voters |
 

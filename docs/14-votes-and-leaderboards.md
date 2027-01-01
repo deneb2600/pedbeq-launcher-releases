@@ -54,7 +54,7 @@ A tab where players spend the tickets they earned by voting: a wheel (`wheel`), 
 | `POST lottery/turns` | `{ accountId, tickets }`: trades tickets for jackpot turns |
 | `POST lottery/draw` | `{ accountId, version }`: puts a ticket in the grand draw |
 | `POST lottery/gift` | `{ accountId, giftId }`: takes tickets offered as a gift |
-| `GET lottery/history` | The player's last 50 prizes |
+| `GET lottery/history` | The player's last 50 prizes, and the gifts taken (the launcher shows them in the profile, "My winnings") |
 
 `GET lottery` returns:
 

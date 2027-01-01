@@ -54,7 +54,7 @@ Un onglet où les joueurs dépensent les tickets gagnés en votant : une roue (`
 | `POST lottery/turns` | `{ accountId, tickets }` : échange des tickets contre des tours de jackpot |
 | `POST lottery/draw` | `{ accountId, version }` : met un ticket dans le grand tirage |
 | `POST lottery/gift` | `{ accountId, giftId }` : prend des tickets offerts |
-| `GET lottery/history` | Les 50 derniers lots du joueur |
+| `GET lottery/history` | Les 50 derniers lots du joueur, et les cadeaux pris (le launcher les montre dans le profil, « Mes gains ») |
 
 `GET lottery` rend :
 

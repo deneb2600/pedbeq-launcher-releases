@@ -163,7 +163,7 @@ Les routes suivantes demandent `Authorization: Bearer <token>`.
 | `POST lottery/turns` | `{ accountId, tickets }` |
 | `POST lottery/draw` | `{ accountId, version }` |
 | `POST lottery/gift` | `{ accountId, giftId }` |
-| `GET lottery/history` | Les derniers lots du joueur |
+| `GET lottery/history` | Les derniers lots du joueur et les cadeaux pris |
 | `GET ladders`, `GET ladders/{id}` | Classements |
 | `GET ladders/votes?period=current\|previous` | Meilleurs votants |
 
